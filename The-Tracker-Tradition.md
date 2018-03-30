@@ -1,3 +1,5 @@
+Before I describe Tracker and Desktop Tracker, we have time for a quick history lesson.
+
 ![Screenshot of Ultimate Soundtracker](https://3.bp.blogspot.com/-HlZhE9RxAx0/Uuo0c7tOhKI/AAAAAAAAHz4/NkTZES172gw/s1600/Picture_2_original.png)
 
 This story begins with a German computer programmer and musician called Karsten Obarski, who in the mid-80s was working for the computer game publisher EAS. He wrote a program there called Ultimate Soundtracker, a tool for composing and playing back computer game music loosely based on techniques pioneered by Rob Hubbard on the Commodore 64. It played back 8-bit PCM samples at varying pitches through the Amiga's hardware: up to four samples simultaneously, directly mirroring the Amiga's audio capabilities. Up to 15 different samples (called "sounds") could be used in a single song. Songs were sequenced in "patterns" while the patterns themselves were sequences of "events." An event was a cross-section in time across all four channels: in each channel, an event would do one of the following things:
