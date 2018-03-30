@@ -3,7 +3,7 @@
 Back in 2004, I wrote a program that can read and play Tracker and Desktop Tracker modfiles from the Acorn Archimedes.
 The original project is [still up on SourceForge](https://sourceforge.net/projects/arctracker/?source=directory). I made a few releases in 2004 followed by one more in 2006, then I forgot about it and the project languished. In the intervening years much changed in my life, both personally and professionally. About five years ago I became switched on to software craftsmanship, I learned about clean code and how to do test-driven development, and I have never looked back. The way I think about coding and the way I practice coding is completely different to the way I did it six years ago, let alone twelve years ago. The tools I use have changed completely as well: when I developed Arctracker I was programming in a mixture of C and PL/SQL. I used to use text editors and compile my programs at the command line. I am not sure if I had even begun to learn Java when I last released a version of Arctracker on the 9th September 2006. Nowadays I program almost exclusively in Java with IntelliJ and have become accustomed to using its powerful refactoring tools.
 
-Very recently arctracker came back to my mind again, as it occurred to me that it might make an interesting refactoring project. By my personal standards today, the code in Arctracker is a mess. Can I improve it? This wiki documents my attempts to do that.
+Very recently Arctracker came back to my mind again, as it occurred to me that it might make an interesting refactoring project. By my personal standards today, the code in Arctracker is a mess. Can I improve it? This wiki documents my attempts to do that.
 
 ## Contents
 ### [[The Tracker Tradition|The Tracker Tradition]]
