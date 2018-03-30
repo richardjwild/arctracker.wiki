@@ -1,8 +1,9 @@
-This story begins with a program called Ultimate Soundtracker. It was written by Karsten Obarski, a German programmer who was working as a dev and a music composer at computer game publisher EAS, for composing music for computer games. The program played back 8-bit PCM samples through the Amiga's hardware, up to four samples simultaneously, directly mirroring the Amiga's audio capabilities. Up to 15 different samples could be used in a single song. Songs were sequenced in "patterns," while the patterns themselves were sequences of "events." An event was like a cross-section in time across all four channels: in each channel a, an event could do one of the following things:
-* A new sample could be triggered at a certain pitch to begin a new note
-* A sample that was already playing could be silenced
-* An effect could be applied to a sample already playing
-* Nothing at all
+This story begins with a program called Ultimate Soundtracker. It was written by Karsten Obarski, a German programmer who was working as a dev and a music composer at computer game publisher EAS, for composing music for computer games. The program played back 8-bit PCM samples through the Amiga's hardware, up to four samples simultaneously, directly mirroring the Amiga's audio capabilities. Up to 15 different samples could be used in a single song. Songs were sequenced in "patterns," while the patterns themselves were sequences of "events." An event was like a cross-section in time across all four channels: in each channel, an event could do one of the following things:
+* It could triggered a new sample at a certain pitch, to begin a new note
+* It could silence a sample that was already playing
+* It could apply an effect to a sample already playing
+* Or, finally, it could do nothing at all
+The timing of the application was synchronized with the vertical sync of the display output: the internal clock "ticked" every v-sync. The speed of the music was set to an integer value from 1 to 9 where 1 was the fastest (1 event every tick) and 9 the slowest (1 event every 9 ticks) and could be altered at any time by a command in the music.
 
 The program could export the tracks as executable assembly language programs. It was released as a commercial product in 1987 but was not very successful - reviewers described it as "illogical," "temperamental" and "difficult" - and it was eclipsed in the market by software like _Sonix_ by Aegis and EA's _Deluxe Music Construction Set_. It did, however, become a standard for powering game music on the Amiga platform.
 
