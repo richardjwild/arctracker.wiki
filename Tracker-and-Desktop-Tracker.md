@@ -2,8 +2,10 @@ This story begins with a program called Ultimate Soundtracker. It was written by
 * It could triggered a new sample at a certain pitch, to begin a new note
 * It could silence a sample that was already playing
 * It could apply an effect to a sample already playing
-* Or, finally, it could do nothing at all
-The timing of the application was synchronized with the vertical sync of the display output: the internal clock "ticked" every v-sync. The speed of the music was set to an integer value from 1 to 9 where 1 was the fastest (1 event every tick) and 9 the slowest (1 event every 9 ticks) and could be altered at any time by a command in the music.
+* It could trigger a new sample _and_ apply an effect
+* Or, finally, it could do nothing at all.
+
+The timing of the application was controlled by an internal clock which ticked 50 times a second. (Tracker on the Archimedes synchronized its clock to the vertical refresh of the VDU). The speed of the music was set to an integer value from 1 to 9 where 1 was the fastest (1 tick per event) and 9 the slowest (9 ticks per event) and could be altered at any time by a command in the music. A pattern was an array of up to 64 events, which were displayed as four columns, one for each audio channel ("track"). During playback, the pattern scrolled from top to bottom, thus time was represented vertically unlike most contemporary music sequencers which represent time horizontally.
 
 The program could export the tracks as executable assembly language programs. It was released as a commercial product in 1987 but was not very successful - reviewers described it as "illogical," "temperamental" and "difficult" - and it was eclipsed in the market by software like _Sonix_ by Aegis and EA's _Deluxe Music Construction Set_. It did, however, become a standard for powering game music on the Amiga platform.
 
