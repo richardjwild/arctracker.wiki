@@ -51,6 +51,7 @@ Which is...a little complicated. It looks like a lot of this stuff can be autoge
 Makefile
 Makefile.in
 aclocal.m4
+configure
 config.h
 config.h.in
 config.status
