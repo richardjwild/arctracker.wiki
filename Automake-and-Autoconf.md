@@ -43,7 +43,9 @@ Files used in configuring a software package:
      Makefile.in ---'                    `-> Makefile ---'
 ```
 
-Which is...a little complicated. I really wanted to document all the steps I went through figuring all this stuff out, but I was quickly eyeballs deep in GNU documentation, man pages and Stackoverflow threads... to cut a long story short, the correct source files I needed were `configure.ac`:
+Which is...a little complicated. I really wanted to document all the steps I went through figuring all this stuff out, but I was soon eyeballs deep in GNU documentation, man pages and Stackoverflow threads...
+
+To cut a long story short, eventually I figured out that the correct source files I needed were `configure.ac`:
 
 ```
 AC_PREREQ([2.69])
@@ -111,8 +113,10 @@ rm -f $(INSTALLDIR)/bin/arctracker 2>/dev/null
 Everything else is automatically generated. To build and install the program from a fresh clone, you need to have GNU Autoconf and GNU Automake installed, and you should execute the following commands:
 
 ```
-$ autoreconf -vfi
-$ ./configure
-$ make arctracker
-$ sudo make install
+autoreconf -vfi
+./configure
+make arctracker
+sudo make install
 ```
+
+I promise never to complain about Maven again!
