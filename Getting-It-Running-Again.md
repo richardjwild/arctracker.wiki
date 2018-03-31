@@ -49,7 +49,7 @@ That wasn't really very surprising, I developed the app on Linux and I didn’t 
 
 ## Getting It To Build
 
-I really wanted to do this on my main machine, which these days is a Macbook, but a quick look at the CoreAudio documentation showed that the SDK is available in C++ and Objective-C, while Arctracker is written in plain old C. I dare say there probably is a C binding available somewhere, but I decided a Mac port would have to wait. I needed a Linux machine to work on. Initially I experimented with Vagrant but I could not get audio to work that way - people who use tools like Vagrant probably aren't bothered about whether audio works - so eventually I downloaded an Ubuntu 17.01 iso and installed it on a fresh VirtualBox instance. Finally I got sound out of the thing.
+I really wanted to do this on my main machine, which these days is a Macbook, but a quick look at the CoreAudio documentation showed that the SDK is available in C++ and Objective-C, while Arctracker is written in plain old C. I'm sure it could be easily made to work, but I wanted to begin with baby steps. I decided a Mac port would have to wait. First of all I wanted it to run and make sound without modification. I needed a Linux machine to work on. Initially I experimented with Vagrant but I could not get audio to work that way - people who use tools like Vagrant probably aren't bothered about whether audio works - so eventually I downloaded an Ubuntu 17.01 iso and installed it on a fresh VirtualBox instance: finally sound came out of the thing.
 
 Therefore I unpacked the tarball and typed `./configure` again. This time, success. Before I could compile it I had to install gcc and make; compilation produced some warnings but it did compile:
 
