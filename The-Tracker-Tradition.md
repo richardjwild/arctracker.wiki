@@ -15,6 +15,8 @@ Over the following years various clones and workalikes of Ultimate Soundtracker 
 
 1991 saw the release of [ProTracker](https://upload.wikimedia.org/wikipedia/commons/a/a9/Protracker.jpg) by Lars & Anders Hamre, Sven Vahsen and Rune Johnsrud, which set a new standard of quality for trackers. ProTracker increased the maximum number of patterns to 99, it included a sample editor, allowed finer control of the music speed, and introduced more effects. Another notable tracker was OctaMED, a very popular program which allowed eight-channel music, used its own (incompatible) file format and was not based on Ultimate Soundtracker code.
 
-By the mid-90s trackers had spread to the PC, where the greater capabilities of audio interfaces like the SoundBlaster 16 and the Gravis Ultrasound allowed PC trackers to be developed far beyond the original Amiga versions. Faster CPUs and 16-bit audio capabilities meant that hardware mixing was replaced with software mixing, and the new wave of tracker programs were led by FastTracker, Scream Tracker and Impulse Tracker.
+By the mid-90s trackers had spread to the PC, where the greater capabilities of audio interfaces like the SoundBlaster 16 and the Gravis Ultrasound allowed PC trackers to be developed far beyond the original Amiga versions. Faster CPUs and 16-bit audio capability meant that hardware mixing was replaced with software mixing; the new wave of tracker programs were led by FastTracker, Scream Tracker and Impulse Tracker.
 
-To this day, [Renoise](https://www.renoise.com/) continues the tracker tradition, but with the inclusion of modern features found in contemporary DAWs, such as VST support and a large number of built-in effects including EQ, filters, dynamics processing, reverb, delay and much more.
+To this day, [Renoise](https://www.renoise.com/) continues the tracker tradition, but packaged up as a totally polished and professional application. It includes modern features found in contemporary DAWs, such as VST support and a large number of built-in effects including EQ, filters, dynamics processing, reverb, delay and much more.
+
+[[Tracker and Desktop Tracker]]
