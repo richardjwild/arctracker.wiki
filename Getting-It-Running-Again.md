@@ -51,7 +51,7 @@ That wasn't really very surprising, I developed the app on Linux and I didn’t 
 
 I really wanted to do this on my main machine, which these days is a Macbook, but a quick look at the CoreAudio documentation showed that the SDK is available in C++ and Objective-C, while Arctracker is written in plain old C. I'm sure it could be easily made to work, but I wanted to begin with baby steps. I decided a Mac port would have to wait. First of all I wanted it to run and make sound without modification. I needed a Linux machine to work on. Initially I experimented with Vagrant but I could not get audio to work that way - people who use tools like Vagrant probably aren't bothered about whether audio works - so eventually I downloaded an Ubuntu 17.01 iso and installed it on a fresh VirtualBox instance: finally sound came out of the thing.
 
-Therefore I unpacked the tarball and typed `./configure` again. This time, success. Before I could compile it I had to install gcc and make; compilation produced some warnings but it did compile:
+Therefore I unpacked the tarball and typed `./configure` again. This time, success. Before I could compile it I had to install `gcc` and `make`; having done so, compilation produced some warnings but it did compile:
 
 ```
 ~/arctracker$ make
@@ -97,7 +97,7 @@ With `sudo make install` the program was installed:
 /usr/local/bin/arctracker
 ```
 
-Obviously I want to know whether it works or not. Fortunately I also uploaded a few example modfiles to SourceForge, so I downloaded and extracted them, and tried it out:
+Now I want to know whether it works or not. Fortunately I also uploaded a few example modfiles to SourceForge, so I downloaded and extracted them, and tried it out:
 
 ```
 ~/example_modfiles$ arctracker cream.trk
@@ -110,7 +110,7 @@ Author: Converted From Amiga
 Clearly things have changed since the last time I touched this program. Even then OSS was obsolete, having been supplanted by [ALSA](https://www.alsa-project.org/main/index.php/Main_Page). I had built ALSA support into Arctracker, so I tried that option instead:
 
 ```
-~/arctracker$ arctracker --alsa ../example_modfiles/cream.trk
+~/example_modfiles$ arctracker --alsa cream.trk
 ALSA sound output not available
 ```
 
@@ -123,14 +123,14 @@ checking for snd_pcm_writei in -lasound... no
 Damn and blast, they must have changed the C api for ALSA. In my desperation I resorted to googling "what happened to /dev/dsp" and found [this thread](https://www.linuxquestions.org/questions/linux-general-1/what-happened-to-dev-dsp-in-ubuntu-10-10-a-862717/) asking that very question. The answer (that I had forgotten) was to run arctracker in OSS-compatibility mode. This meant installing the `alsa-oss` package, and then finally success:
 
 ```
-~/arctracker$ aoss arctracker --alsa ../example_modfiles/cream.trk
+~/example_modfiles$ aoss arctracker --alsa cream.trk
 ```
 
 Romeo Knight's _Cream Of The Earth_ wafted out of my speakers.
 
 ## Figuring Out What is What
 
-So I can run it, now I needed to import it into a git repository. That meant identifying what needs to be tracked and what is generated:
+Now that I could run it and it worked, I needed to import it into a git repository. That meant identifying what needs to be tracked and what is generated:
 
 ```
 -rw-r--r-- 1 richard richard  23843 May 26  2005 aclocal.m4
