@@ -163,4 +163,4 @@ Obviously `arctracker` and `*.o` are all generated so they went straight into `.
 
 One final thing, although I originally developed Arctracker using `vi` and the command line, I’ve grown too used to using an IDE in the mean time, so I decided I was going to use one for this. I'm not familiar with the tools C programmers tend to use nowadays, so I searched for recommendations and quickly found Code::Blocks. I actually remembered that one from my C programming days, though I never used it back in the day, so I decided I'd give it a try. I imported my project, which was fairly painless, and added the `.cbp` configuration file to my `.gitignore`, and I was all set.
 
-[[Previous: Tracker and Desktop Tracker|Tracker and Desktop Tracker]]
+[[Previous: Tracker and Desktop Tracker|Tracker and Desktop Tracker]] | [[Next: Making a Start|Making a Start]]
