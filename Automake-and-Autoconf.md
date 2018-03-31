@@ -119,4 +119,27 @@ make arctracker
 sudo make install
 ```
 
-I promise never to complain about Maven again!
+When I was done, this was the complete list of things in my `.gitignore` file:
+
+```
+arctracker
+*.o
+config.log
+arctracker.cbp
+arctracker.layout
+autom4te.cache/
+autoscan.log
+compile
+missing
+stamp-h1
+Makefile
+Makefile.in
+aclocal.m4
+config.h
+config.h.in
+config.status
+configure
+install-sh
+```
+
+As an aside, I promise never to complain about Maven again!
