@@ -10,4 +10,4 @@ Later, another tracker appeared called Digital Symphony, which was reputed to be
 
 Footnote: unfortunately, I cannot find screenshots of either Tracker or Desktop Tracker. The Archimedes scene never was very big, and was largely confined to the UK. It has not left as great a legacy behind it as did its contemporaries, the Commodore Amiga and the Atari ST. (The PC, of course, has never gone away).
 
-[[Previous:The Tracker Tradition|The Tracker Tradition]]
+[[Previous: The Tracker Tradition|The Tracker Tradition]]
