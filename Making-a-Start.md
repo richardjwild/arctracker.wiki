@@ -238,3 +238,21 @@ Most of those are warnings, which need to be dealt with for sure, but none of th
 ```
 gcc -g -O2   -lasound   -o arctracker arctracker.o initialise.o read_mod.o play_mod.o
 ```
+
+By changing the resolution order as suggested in [this thread](https://ubuntuforums.org/showthread.php?t=2138972) I managed to get the program to link:
+
+```
+gcc -g -O2 -o arctracker arctracker.o initialise.o read_mod.o play_mod.o -lasound
+```
+
+And that worked!
+
+```
+~/arctracker$ ./arctracker --alsa ../example_modfiles/occ_san_geen.trk 
+File is TRACKER format.
+Module name: occ-san-geen
+Author: Converted from Amiga
+Playing position 1 of 72
+```
+
+Evidently there was a problem in my Makefile. I had a terrible feeling that I was going to be forced to relearn Automake and Autoconf...
