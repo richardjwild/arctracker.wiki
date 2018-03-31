@@ -123,7 +123,7 @@ checking for snd_pcm_writei in -lasound... no
 Damn and blast, they must have changed the C api for ALSA. In my desperation I resorted to googling "what happened to /dev/dsp" and found [this thread](https://www.linuxquestions.org/questions/linux-general-1/what-happened-to-dev-dsp-in-ubuntu-10-10-a-862717/) asking that very question. The answer (that I had forgotten) was to run arctracker in OSS-compatibility mode. This meant installing the `alsa-oss` package, and then finally success:
 
 ```
-~/example_modfiles$ aoss arctracker --alsa cream.trk
+~/example_modfiles$ aoss arctracker cream.trk
 ```
 
 Romeo Knight's _Cream Of The Earth_ wafted out of my speakers.
