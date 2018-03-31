@@ -6,5 +6,6 @@ The original project is [still up on SourceForge](https://sourceforge.net/projec
 Very recently Arctracker came back to my mind again, as it occurred to me that it might make an interesting refactoring project. By my personal standards today, the code in Arctracker is a mess. Can I improve it? This wiki documents my attempts to do that.
 
 ## Contents
-### [[The Tracker Tradition|The Tracker Tradition]]
-### [[Tracker and Desktop Tracker|Tracker and Desktop Tracker]]
+### [[The Tracker Tradition]]
+### [[Tracker and Desktop Tracker]]
+### [[Getting It Running Again]]
