@@ -2,6 +2,8 @@ Tracker was a big deal for me when it came out on the Archimedes. Prior to that 
 
 But I didn't care; I was like 15 years old and I didn't even notice these limitations at the time. I didn't really have audio equipment good enough to show them up anyway. Tracker let me create music and I loved it.
 
-A couple of years later The Serial Port (now renamed Vertical Twist) released a successor called Desktop Tracker written by Jason Tribbeck and Christopher Thivend. As the name suggests, DTT ran in the Risc OS desktop while its predecessor was a single-tasking application. DTT offered a number of improvements: most importantly for me, it allowed up to four effects on a single event, something no tracker had ever done before to my knowledge. It also allowed sixteen channels of sound at once, which it accomplished by time-division multiplexing of the samples, but this effectively cut the sample rate in half.
+A couple of years later The Serial Port (now renamed Vertical Twist) released a successor called Desktop Tracker written by Jason Tribbeck and Christopher Thivend. As the name suggests, DTT ran in the Risc OS desktop while its predecessor was a single-tasking application. DTT offered a number of improvements: most importantly for me, it allowed up to four effects on a single event, something no tracker had ever done before to my knowledge. It also allowed sixteen channels of sound at once, which it accomplished by assigning two virtual channels to each hardware channel and mixing the samples by time-division multiplexing. The trade-off was that it effectively cut the sample rate in half.
 
 Later, another tracker appeared called Digital Symphony, which was reputed to be even better than Desktop Tracker. I cannot speak about it because I never used it.
+
+Unfortunately I cannot find screenshots of either Tracker or Desktop Tracker. The Archimedes scene never was very big.
