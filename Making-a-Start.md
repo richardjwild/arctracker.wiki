@@ -256,3 +256,5 @@ Playing position 1 of 72
 ```
 
 Evidently there was a problem in my Makefile. I had a terrible feeling that I was going to be forced to relearn Automake and Autoconf...
+
+[[Previous: Getting It Running Again|Getting It Running Again]] | [[Next: Automake and Autoconf|Automake and Autoconf]]
