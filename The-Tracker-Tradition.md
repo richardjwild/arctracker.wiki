@@ -19,4 +19,4 @@ By the mid-90s trackers had spread to the PC, where the greater capabilities of 
 
 To this day, [Renoise](https://www.renoise.com/) continues the tracker tradition, but packaged up as a totally polished and professional application. It includes modern features found in contemporary DAWs, such as VST support and a large number of built-in effects including EQ, filters, dynamics processing, reverb, delay and much more.
 
-[[Next: Tracker and Desktop Tracker|Tracker and Desktop Tracker]]
+[[Previous: Home|Home]] | [[Next: Tracker and Desktop Tracker|Tracker and Desktop Tracker]]
