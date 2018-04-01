@@ -53,4 +53,8 @@ The next thing I did was [add an error() function](https://github.com/richardjwi
 
 Now it was time to move this function out - one of the main things I wanted to do in this refactoring effort was to break the codebase up into smaller sourcefiles. So I [created a new file resample.c and moved the function into it](https://github.com/richardjwild/arctracker/commit/7451f60c9e69a24d6b26c53aa5cae5cdc8df9112).
 
+Why did I call it `resample.c`? I knew that Arctracker used the phase incrementors are for sample rate conversion, in order to play back the samples at different pitches. This is often referred to in audio engineering as [resampling](https://en.wikipedia.org/wiki/Sample-rate_conversion).
+
+Next I [extracted a function to calculate a phase increment](https://github.com/richardjwild/arctracker/commit/84c6c4091e82aa8fbc718b2057e947edcce982a7) and it was at this point I noticed that the `p_periods` argument was not being used at all! So I deleted it.
+
 [[Previous: Fixing the Warnings|Fixing the Warnings]]
