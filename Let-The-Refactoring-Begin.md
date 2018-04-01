@@ -82,6 +82,34 @@ Now that is very far from clean code, but the basic gist of it was this. The `ph
 1. I was wrong to rename the loop counter variable `i` in `phase_incrementors_ptr`, it really is a period.
 1. I should write a function in `resample.c` that returns the phase increment for a given period.
 
-And that is [what I did here](https://github.com/richardjwild/arctracker/commit/f2f6cbd3daf988c41c46eead0a6bca8307d21c81). None of this got me any closer to understanding exactly why those magic numbers have the values they do, but I become more sanguine about them. I still did not know what exactly the "sample period" numbers meant, other than that they relate inversely to pitch, but the magic numbers converting them to the phase increments clearly are magic: they must be the right value or the music will play at the wrong pitch, end of story. Maybe later I will understand the sample periods better. In the meantime, [I changed some names](https://github.com/richardjwild/arctracker/commit/2f1675629ee8a5611eca523c687df32970af653b). For my first bit of refactoring, I was quite happy.
+And that is [what I did here](https://github.com/richardjwild/arctracker/commit/f2f6cbd3daf988c41c46eead0a6bca8307d21c81). None of this got me any closer to understanding exactly why those magic numbers have the values they do, but I become more sanguine about them. I still did not know what exactly the "sample period" numbers meant, other than that they relate inversely to pitch, but the magic numbers converting them to the phase increments clearly are magic: they must be the right value or the music will play at the wrong pitch, end of story. Maybe later I will understand the sample periods better. In the meantime, [I changed some names](https://github.com/richardjwild/arctracker/commit/2f1675629ee8a5611eca523c687df32970af653b). For my first bit of refactoring, I was quite happy. When I was done, `resample.c` looked like this:
+
+```
+#include <stdlib.h>
+#include "heap.h"
+
+#define PITCH_QUANTA 2047
+#define PHASE_INCREMENT_CONVERSION 60000L * 3575872L
+
+long* phase_increments;
+
+long phase_increment(int period, long sample_rate)
+{
+    return PHASE_INCREMENT_CONVERSION/(period * sample_rate);
+}
+
+void calculate_phase_increments(long sample_rate)
+{
+	phase_increments = (long*) allocate_array(PITCH_QUANTA, sizeof(long));
+
+	for (int period=1; period<=PITCH_QUANTA; period++)
+		phase_increments[period - 1] = phase_increment(period, sample_rate);
+}
+
+long phase_increment_for(int period)
+{
+    return phase_increments[period];
+}
+```
 
 [[Previous: Fixing the Warnings|Fixing the Warnings]]
