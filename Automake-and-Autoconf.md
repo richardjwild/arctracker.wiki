@@ -143,3 +143,5 @@ install-sh
 ```
 
 Oh, and the actual problem? I needed to move `$(CLIBS)` to the end of the command to build the `arctracker` target. On the plus side, at least I trimmed all the unneeded fat from the build system and now Git only tracks the actual sources, nothing that gets generated automatically. As an aside, I promise never to complain about Maven again!
+
+[[Previous: Automake and Autoconf|Automake and Autoconf]] | [[Next: Fixing the Warnings|Fixing the Warnings]]
