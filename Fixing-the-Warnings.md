@@ -58,7 +58,9 @@ play_mod.c:303:5:
 gcc -g -O2  -o arctracker arctracker.o initialise.o read_mod.o play_mod.o -lasound 
 ```
 
-The rest were all complaining about a format specifier being invalid for type `long int`. According to [this thread](https://stackoverflow.com/questions/38561/what-is-the-argument-for-printf-that-formats-a-long) that could be fixed by prefixing the specifier with `l`. I [did that](https://github.com/richardjwild/arctracker/commit/9ba0ce6de08fa03b033b4aa1b94d07ca67824d43) and that left just one warning:
+The rest were all complaining about a format specifier being invalid for type `long int`. According to [this thread](https://stackoverflow.com/questions/38561/what-is-the-argument-for-printf-that-formats-a-long) that could be fixed by prefixing the specifier with `l`.
+
+[I did that](https://github.com/richardjwild/arctracker/commit/9ba0ce6de08fa03b033b4aa1b94d07ca67824d43) which left just one warning:
 
 ```
 ~/arctracker$ make arctracker
