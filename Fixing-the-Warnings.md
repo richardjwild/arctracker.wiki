@@ -85,4 +85,4 @@ gcc -g -O2 -c play_mod.c
 gcc -g -O2  -o arctracker arctracker.o initialise.o read_mod.o play_mod.o -lasound
 ```
 
-[[Previous: Automake and Autoconf|Automake and Autoconf]] |
+[[Previous: Automake and Autoconf|Automake and Autoconf]] | [[Next: Let The Refactoring Begin|Let The Refactoring Begin]]
