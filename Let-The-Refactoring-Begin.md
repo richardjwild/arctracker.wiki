@@ -36,6 +36,6 @@ return_status initialise_phase_incrementor_values (
 }
 ```
 
-The biggest problem here is that the function returns an error code, when really its job is to return an array of phase increments. I want it to return the array directly, but instead it is forced to accept a pointer to a pointer (`long **p_phase_incrementors`) in order to pass its return value back. I hate that. The point of the error code is to communicate that `malloc` failed, but if that happens then the only thing the program can do is bomb out. Surely we should just bomb out instead. But the first thing I decided to fix is the `phase_incrementors_ptr` variable. Why on earth did I do that, instead of simply treating it as an array?
+The biggest problem here is that the function returns an error code, when really its job is to return an array of phase increments. I want it to return the array directly, but instead it is forced to accept a pointer to a pointer (`long **p_phase_incrementors`) in order to pass its return value back. I hate that. The point of the error code is to communicate that `malloc` failed, but if that happens then the only thing the program can do is bomb out. Surely we should just bomb out instead. But the first thing I decided to fix is the `phase_incrementors_ptr` variable. Why on earth did I do that, instead of simply treating it as an array? [So I did that.](https://github.com/richardjwild/arctracker/commit/922872442c9a96c5cbbe401635489404d4f01396)
 
 [[Previous: Fixing the Warnings|Fixing the Warnings]]
