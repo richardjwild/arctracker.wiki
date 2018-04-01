@@ -57,4 +57,31 @@ Next I [extracted a function to calculate a phase increment](https://github.com/
 
 I took the opportunity next to [rename](https://github.com/richardjwild/arctracker/commit/fd9d43c4f3e8fe26b472a6e4392b08206ddb80b3) `initialise_phase_incrementor_values` to `calculate_phase_increments` and also extracted some more constants. It was still bothering me that I did not know what the meaning was of those magic numbers `60000.0` and `3575872.0`, nor why the calculated array has 2047 elements (not 2048 as the code originally implied). But first, I [created a function allocate an array](https://github.com/richardjwild/arctracker/commit/19440cb5ca7e826e45e1eadbb698b509b9727ea7) in a new file `heap.c` and used that instead of calling `malloc` directly, because mixing levels of abstraction is one of the principal problems that prevent code being clear.
 
+That aside, to understand this calculation, I had to go and look where the results were being used. That was in `get_new_note` in `play_mod.c`:
+
+```
+/* get period and phase incrementor value */
+phase_incrementors_ptr = p_phase_incrementors;
+periods_ptr = p_periods;
+
+if (p_module_type == TRACKER) {
+	periods_ptr += (p_current_event->note + 12); /* desktop tracker has greater chromatic range */
+} else {
+	p_current_voice->note_currently_playing += (13 - sample_info_ptr->note);
+	periods_ptr += (p_current_event->note + 13 + (13 - sample_info_ptr->note));
+	p_current_voice->volume = ((p_current_voice->volume + 1) << 1) - 1; /* desktop tracker volumes from 0..127 not 0..255 */
+}
+phase_incrementors_ptr += *periods_ptr;
+
+p_current_voice->period = *periods_ptr;
+p_current_voice->target_period = *periods_ptr;
+p_current_voice->phase_increment = *phase_incrementors_ptr;
+```
+
+Now that is very far from clean code, but the basic gist of it was this. The `phase_incrementors_ptr` pointer initially points at the beginning of the array we have calculated. It then looks up the "period" value for the note to be played. Each different note has an associated period, which is inversely related to the frequency; that makes it sound like the wavelength, which it certainly is not, although those are the right lines to be thinking along if you are. The period value is then used to look up the phase increment value from the array we have calculated. This meant two things to me:
+1. I was wrong to rename the loop counter variable `i` in `phase_incrementors_ptr`, it really is a period.
+1. I should write a function in `resample.c` that returns the phase increment for a given period.
+
+And that is [what I did here](https://github.com/richardjwild/arctracker/commit/f2f6cbd3daf988c41c46eead0a6bca8307d21c81).
+
 [[Previous: Fixing the Warnings|Fixing the Warnings]]
