@@ -57,3 +57,30 @@ play_mod.c:303:5:
      ~~~~~~~~~~~~~~~~~~~~~       
 gcc -g -O2  -o arctracker arctracker.o initialise.o read_mod.o play_mod.o -lasound 
 ```
+
+The rest were all complaining about a format specifier being invalid for type `long int`. According to [this thread](https://stackoverflow.com/questions/38561/what-is-the-argument-for-printf-that-formats-a-long) that could be fixed by prefixing the specifier with `l`. I [did that](https://github.com/richardjwild/arctracker/commit/9ba0ce6de08fa03b033b4aa1b94d07ca67824d43) and that left just one warning:
+
+```
+~/arctracker$ make arctracker
+gcc -g -O2 -c arctracker.c
+arctracker.c:22:1: warning: return type defaults to ‘int’ [-Wimplicit-int]
+ main(int argc, char *argv[])
+ ^~~~
+gcc -g -O2 -c initialise.c
+gcc -g -O2 -c read_mod.c
+gcc -g -O2 -c play_mod.c
+gcc -g -O2  -o arctracker arctracker.o initialise.o read_mod.o play_mod.o -lasound
+```
+
+That was warning about an implicit return type for the main function, [the fix for which](https://github.com/richardjwild/arctracker/commit/f900208b5250a9e53d1dc7716cffe82985e78915) was simple. After that, Arctracker compiled silently. Beautiful.
+
+```
+~/arctracker$ make arctracker
+gcc -g -O2 -c arctracker.c
+gcc -g -O2 -c initialise.c
+gcc -g -O2 -c read_mod.c
+gcc -g -O2 -c play_mod.c
+gcc -g -O2  -o arctracker arctracker.o initialise.o read_mod.o play_mod.o -lasound
+```
+
+[[Previous: Automake and Autoconf|Automake and Autoconf]] |
