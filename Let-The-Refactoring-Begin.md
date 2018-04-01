@@ -47,6 +47,6 @@ The next thing I did was [remove all the comments](https://github.com/richardjwi
  * copied it from the tracker player source */
 ```
 
-Well if I don't know, who else is going to? So I determined to try to make sense of the magic numbers there.
+Well if I don't know, who else is going to? So I determined to try to make sense of the magic numbers there. But the next thing I did was [break up that if statement](https://github.com/richardjwild/arctracker/commit/3a9a7b4a69adf1a2cf3d50bad0a9b8efee8b05a6) by separating the call to `malloc()` from the check for success. And then for good measure, I [inlined the declaration of the loop counter variable](https://github.com/richardjwild/arctracker/commit/bfdce256a5dd722ce3d93a53a8517f0e0f0b8602) because this isn't the 20th century any more, for heaven's sake.
 
 [[Previous: Fixing the Warnings|Fixing the Warnings]]
