@@ -1,9 +1,39 @@
-There was a lot that I perceived wrong with this codebase, the most serious failings but by no means the only ones being:
+There was a lot that I perceived wrong with this codebase, the most serious failings being (but by no means the only ones):
 1. Huge functions
 1. Long argument lists
 1. Code being switched on/off all over the place with `#ifdef` directives
 1. Functions returning error codes everywhere, obscuring their intent
 1. Generally poor naming
 1. All code contained in four large files
+
+So I decided to pick on the function named `initialise_phase_incrementor_values` in `initialise.c` to begin with, because on the one hand it was quite small and easy to understand, and on the other hand it still exhibited a number of the failings noted above:
+
+```
+return_status initialise_phase_incrementor_values (
+	long **p_phase_incrementors,
+	unsigned int *p_periods,
+	long p_sample_rate)
+{
+	return_status retcode = SUCCESS;
+	int period;
+	long *phase_incrementors_ptr;
+
+	if ((*p_phase_incrementors = (long *)malloc(2048 * sizeof(long))) == NULL) {
+		fprintf(stderr,"Cannot allocate memory for phase incrementors array\n");
+		retcode = MEMORY_FAILURE;
+	} else {
+		phase_incrementors_ptr = *p_phase_incrementors;
+
+		for (period=1; period</*1021*/ 2048; period++) {
+			/* don't ask me how this conversion works, I *
+			 * copied it from the tracker player source */
+			*phase_incrementors_ptr = (3575872.0/((double)period * (double)p_sample_rate)) * 60000.0;
+			phase_incrementors_ptr++;
+		}
+	}
+
+	return (retcode);
+}
+```
 
 [[Previous: Fixing the Warnings|Fixing the Warnings]]
