@@ -4,3 +4,4 @@
 1. [[Getting It Running Again]]
 1. [[Making a Start]]
 1. [[Automake and Autoconf]]
+1. [[Fixing the Warnings]]
