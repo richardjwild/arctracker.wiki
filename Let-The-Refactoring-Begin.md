@@ -40,7 +40,7 @@ The biggest problem here is that the function returns an error code, when really
 
 [So I did that.](https://github.com/richardjwild/arctracker/commit/922872442c9a96c5cbbe401635489404d4f01396)
 
-The next thing I did was remove all the comments. I was particularly concerned by the one that said:
+The next thing I did was [remove all the comments](https://github.com/richardjwild/arctracker/commit/a03093d09929c2c2ede332fc3e5bcc5e6853a4c5). I was particularly concerned by the one that said:
 
 ```
 /* don't ask me how this conversion works, I *
