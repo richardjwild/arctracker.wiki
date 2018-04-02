@@ -13,3 +13,4 @@ Very recently Arctracker came back to my mind again, as it occurred to me that i
 ### [[Automake and Autoconf]]
 ### [[Fixing the Warnings]]
 ### [[Let The Refactoring Begin]]
+### [[Extraction: Resampling]]
