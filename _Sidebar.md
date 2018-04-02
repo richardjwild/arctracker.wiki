@@ -6,3 +6,4 @@
 1. [[Automake and Autoconf]]
 1. [[Fixing the Warnings]]
 1. [[Let The Refactoring Begin]]
+1. [[Extraction: Resampling]]
