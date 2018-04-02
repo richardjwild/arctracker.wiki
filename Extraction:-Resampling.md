@@ -118,15 +118,6 @@ void write_channel_audio_data(
         channel_buffer_index += stride_length;
     }
 }
-
-unsigned char adjust_gain(unsigned char mlaw, unsigned char gain)
-{
-    unsigned char adjustment = ((unsigned char) 255) - gain;
-    if (mlaw > adjustment)
-        return mlaw - adjustment;
-    else
-        return 0;
-}
 ```
 
 Now all the code handling the sample rate conversion was held in `resample.c` which looked like this:
