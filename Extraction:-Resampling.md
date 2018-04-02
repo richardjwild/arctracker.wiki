@@ -120,7 +120,7 @@ void write_channel_audio_data(
 }
 ```
 
-Now all the code handling the sample rate conversion was held in `resample.c` which looked like this:
+which still isn't perfect, but it's a great deal better than it was. It was pretty easy to reason about what it was doing now, and meanwhile all the code handling the sample rate conversion was held in `resample.c` which looked like this:
 
 ```
 #include <stdlib.h>
