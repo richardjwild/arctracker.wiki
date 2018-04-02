@@ -28,7 +28,7 @@ Finally it was time for the major refactoring, and I [moved the resampling code]
 
 Things were now looking a lot tidier, so I took the opportunity to [refactor write_channel_audio_data](https://github.com/richardjwild/arctracker/commit/888c0b1e28fe60e8044328c1e1f18078e1914ba3). Then it was time for the other big change - I could now [remove all references to phase increments](https://github.com/richardjwild/arctracker/commit/59355ca6dd4014ab3563b294a15fab8bd698fe70) and handle all that inside `resample.c`. Finally, I thought better of the second loop that fills the remainder of the resample buffer with silence, and instead simply [memset-ed it all to zero](https://github.com/richardjwild/arctracker/commit/f26451ad1557797e732e441bcf8c0e13f2c60061) before doing the resampling, figuring that this would probably be more efficient than any code I could write anyway.
 
-When I was done, I have changed a function that previously looked like this:
+When I was done, I had changed a function that previously looked like this:
 
 ```
 void write_channel_audio_data(
@@ -84,7 +84,7 @@ void write_channel_audio_data(
 }
 ```
 
-and reduced it down to this instead:
+into one that looked like this instead:
 
 ```
 void write_channel_audio_data(
