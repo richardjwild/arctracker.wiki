@@ -28,4 +28,174 @@ Finally it was time for the major refactoring, and I [moved the resampling code]
 
 Things were now looking a lot tidier, so I took the opportunity to [refactor write_channel_audio_data](https://github.com/richardjwild/arctracker/commit/888c0b1e28fe60e8044328c1e1f18078e1914ba3). Then it was time for the other big change - I could now [remove all references to phase increments](https://github.com/richardjwild/arctracker/commit/59355ca6dd4014ab3563b294a15fab8bd698fe70) and handle all that inside `resample.c`. Finally, I thought better of the second loop that fills the remainder of the resample buffer with silence, and instead simply [memset-ed it all to zero](https://github.com/richardjwild/arctracker/commit/f26451ad1557797e732e441bcf8c0e13f2c60061) before doing the resampling, figuring that this would probably be more efficient than any code I could write anyway.
 
+When I was done, I have changed a function that previously looked like this:
+
+```
+void write_channel_audio_data(
+	int p_ch,
+	channel_info *p_voice_info,
+	long p_nframes,
+	char p_buffer_shifter,
+	long p_bufptr,
+	mono_stereo p_stereo_mode,
+	unsigned char p_volume,
+	int stridelen)
+{
+	long *bptr = channel_buffer + p_bufptr;
+	unsigned char mlaw;
+	long i = p_nframes, rval, lval;
+	void *sptr;
+
+	while (i--) {
+		if (p_voice_info->channel_currently_playing == YES) {
+			sptr = p_voice_info->sample_pointer + p_voice_info->phase_accumulator;
+			mlaw = *(unsigned char *)sptr;
+
+			/* adjust volume (NOTE: logarithmic) */
+			if (mlaw > (255 - p_voice_info->volume)) mlaw -= (255 - p_voice_info->volume);
+			else mlaw = 0;
+
+			/* increment phase accumulator */
+			p_voice_info->phase_acc_fraction += p_voice_info->phase_increment;
+			p_voice_info->phase_accumulator += p_voice_info->phase_acc_fraction >> 16;
+			p_voice_info->phase_acc_fraction -= (p_voice_info->phase_acc_fraction >> 16) << 16;
+
+			/* end of sample? */
+			if (p_voice_info->sample_length <= p_voice_info->phase_accumulator)
+				/* if sample repeats then set accumulator back to repeat offset */
+				if (p_voice_info->sample_repeats == YES) p_voice_info->phase_accumulator -= p_voice_info->repeat_length;
+				else p_voice_info->channel_currently_playing = NO;
+
+			/* convert mu-law to linear signed */
+			rval = lval = *(log_lin_tab + mlaw);
+
+			/* adjust volume and set stereo */
+			if (p_stereo_mode == STEREO) {
+				lval = (lval * p_voice_info->left_channel_multiplier * p_volume) >> 16;
+				rval = (rval * p_voice_info->right_channel_multiplier * p_volume) >> 16;
+			} else lval = (lval * p_volume) >> 9;
+		} else lval = rval = 0; /* silence is golden :) */
+
+		/* copy values to the channel buffer */
+		*(bptr++) = lval;
+		*(bptr++) = rval;
+		bptr += stridelen;
+	}
+}
+```
+
+and reduced it down to this instead:
+
+```
+void write_channel_audio_data(
+	channel_info* voice,
+	long frames_to_write,
+	long channel_buffer_index,
+	mono_stereo stereo_mode,
+	unsigned char master_gain,
+	int stride_length)
+{
+    unsigned char* resample_buffer = resample(voice, frames_to_write);
+    for (long frame = 0; frame < frames_to_write; frame++)
+    {
+        unsigned char mu_law = resample_buffer[frame];
+        mu_law = adjust_gain(mu_law, voice->gain);
+        long linear_signed = log_lin_tab[mu_law];
+
+        long left, right = 0L;
+        if (stereo_mode == STEREO)
+        {
+            left = (linear_signed * voice->left_channel_multiplier) >> 16;
+            right = (linear_signed * voice->right_channel_multiplier) >> 16;
+        }
+        else
+        {
+            left = linear_signed >> 9;
+        }
+
+        channel_buffer[channel_buffer_index++] = left * master_gain;
+        channel_buffer[channel_buffer_index++] = right * master_gain;
+        channel_buffer_index += stride_length;
+    }
+}
+
+unsigned char adjust_gain(unsigned char mlaw, unsigned char gain)
+{
+    unsigned char adjustment = ((unsigned char) 255) - gain;
+    if (mlaw > adjustment)
+        return mlaw - adjustment;
+    else
+        return 0;
+}
+```
+
+Now all the code handling the sample rate conversion was held in `resample.c` which looked like this:
+
+```
+#include <stdlib.h>
+#include "arctracker.h"
+#include "heap.h"
+
+#define PITCH_QUANTA 2047
+#define PHASE_INCREMENT_CONVERSION (60000L * 3575872L)
+
+long* phase_increments;
+unsigned char* resample_buffer;
+
+void calculate_phase_increments(long sample_rate)
+{
+    phase_increments = (long*) allocate_array(PITCH_QUANTA, sizeof(long));
+
+    for (int period=1; period<=PITCH_QUANTA; period++)
+        phase_increments[period - 1] = PHASE_INCREMENT_CONVERSION/(period * sample_rate);
+}
+
+void allocate_resample_buffer()
+{
+    resample_buffer = (unsigned char*) allocate_array(BUF_SIZE, sizeof(unsigned char));
+}
+
+void increment_phase_accumulator(channel_info *voice)
+{
+    voice->phase_acc_fraction += phase_increments[voice->period];
+    voice->phase_accumulator += voice->phase_acc_fraction >> 16;
+    voice->phase_acc_fraction -= (voice->phase_acc_fraction >> 16) << 16;
+}
+
+bool end_of_sample(const channel_info *voice)
+{
+    return voice->phase_accumulator > voice->sample_length;
+}
+
+void loop_sample(channel_info *voice)
+{
+    voice->phase_accumulator -= voice->repeat_length;
+}
+
+unsigned char* resample(channel_info* voice, long frames_to_write)
+{
+    unsigned char* sample = voice->sample_pointer;
+    long frame;
+
+    memset(resample_buffer, 0, BUF_SIZE);
+
+    for (frame = 0; voice->channel_playing && frame < frames_to_write; frame++)
+    {
+        resample_buffer[frame] = sample[voice->phase_accumulator];
+        increment_phase_accumulator(voice);
+        if (end_of_sample(voice))
+        {
+            if (voice->sample_repeats)
+                loop_sample(voice);
+            else
+                voice->channel_playing = false;
+        }
+    }
+
+    return resample_buffer;
+}
+```
+
+All in all I was very satisfied with my day's work.
+
 [[Previous: Let The Refactoring Begin|Let The Refactoring Begin]] |
