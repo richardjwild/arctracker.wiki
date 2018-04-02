@@ -112,4 +112,4 @@ long phase_increment_for(int period)
 }
 ```
 
-[[Previous: Fixing the Warnings|Fixing the Warnings]]
+[[Previous: Fixing the Warnings|Fixing the Warnings]] | [[Next: Extraction: Resampling|Extraction: Resampling]]
