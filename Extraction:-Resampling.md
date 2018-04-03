@@ -189,4 +189,4 @@ unsigned char* resample(channel_info* voice, long frames_to_write)
 
 All in all I was very satisfied with my day's work.
 
-[[Previous: Let The Refactoring Begin|Let The Refactoring Begin]] |
+[[Previous: Let The Refactoring Begin|Let The Refactoring Begin]] | [[Next: Removing Pointless Features|Removing Pointless Features]]
