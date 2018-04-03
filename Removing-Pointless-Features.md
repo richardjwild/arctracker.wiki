@@ -2,4 +2,6 @@ During the previous round of refactoring I had noticed a couple of features of A
 
 The next thing was sample formats; when initialising the audio device it requests 16 bits signed, little-endian, but then it includes fall-back code that purports to support 16 or 8 bits, signed or unsigned, big or little-endian. None of this code has ever been tested, of course, because every audio device I've run Arctracker on has supported the requested sample format. So I [removed the code supporting other formats](https://github.com/richardjwild/arctracker/commit/42a770977b376914966d49ef066a914fae229e27) which was a good refactor, I deleted a lot of code there.
 
+The next thing I did was [remove support for the aRts soundserver](https://github.com/richardjwild/arctracker/commit/62cbdf5080c5d394629e0c06f46b09404620b204) because I wasn't running KDE any more, and anyway I planned to refactor the sound outputs API to be more like a plugin-style interface.
+
 [[Previous: Extraction: Resampling|Extraction: Resampling]] |
