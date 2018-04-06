@@ -8,3 +8,4 @@
 1. [[Let The Refactoring Begin]]
 1. [[Extraction: Resampling]]
 1. [[Removing Pointless Features]]
+1. [[Removing Fixed-point Arithmetic]]
