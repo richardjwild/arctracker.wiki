@@ -16,4 +16,4 @@ Now that `mix.c` was responsible for allocating the audio buffer, it could remem
 
 Finally, I [thought better about the names of my constants](https://github.com/richardjwild/arctracker/commit/69fa3a46408712c2776d18fdc50e321ef8dad757) and then I [inlined the clip function](https://github.com/richardjwild/arctracker/commit/14efdbabf1c8710b0b5310432089bfdd5baa053f) and added the `-Winline` flag so that gcc would warn me if any of the inline-declared functions could not be inlined (all of them could be).
 
-[[Previous: How I Learned to Love Floating point Arithmetic|How I Learned to Love Floating point Arithmetic]] |
+[[Previous: How I Learned to Love Floating point Arithmetic|How I Learned to Love Floating point Arithmetic]] | [[Next: Audio Output Strategies|Audio Output Strategies]]
