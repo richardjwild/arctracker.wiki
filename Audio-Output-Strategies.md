@@ -22,6 +22,20 @@ The result of the good work so far naturally drew my attention to the `write_aud
     }
 ```
 
-I wanted to replace this with some kind of strategy, but to give this refactoring the best chance of success first I had to clean up the code around it
+I especially liked the `/* this should not happen */. Yeah, right. So I wanted to replace this with some kind of strategy, but to give this refactoring the best chance of success first I had to clean up the code around it. The first problem was all this calculating concerning `BUF_SIZE`. It was quite confused, seemingly being treated in places as the buffer size in bytes, and in other places as the buffer size in frames:
+
+```
+$ grep BUF_SIZE *.c
+play_mod.c:long channel_buffer[BUF_SIZE * MAX_CHANNELS];
+play_mod.c:    allocate_audio_buffer(BUF_SIZE);
+play_mod.c:				nframes>((BUF_SIZE - bufptr)>>2)?((BUF_SIZE - bufptr)>>2):nframes,
+play_mod.c:			frames_written = nframes>((BUF_SIZE - bufptr)>>2)?((BUF_SIZE - bufptr)>>2):nframes;
+play_mod.c:		if (bufptr == BUF_SIZE) {
+play_mod.c:				ssize_t len = write(*(int *)p_ah_ptr, audio_buffer, BUF_SIZE);
+resample.c:    resample_buffer = (unsigned char *) allocate_array(BUF_SIZE, sizeof(unsigned char));
+resample.c:    memset(resample_buffer, 0, BUF_SIZE);
+```
+
+This desperately needed to be made more consistent.
 
 [[Previous: Separating Out the Mixing|Separating Out the Mixing]] |
