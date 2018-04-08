@@ -14,6 +14,6 @@ The most important factor in clean code is good naming, so I took the opportunit
 
 Now that `mix.c` was responsible for allocating the audio buffer, it could remember the buffer size, which enabled me to [remove a parameter](https://github.com/richardjwild/arctracker/commit/1b18da5bf4127b5967b626b5cf92391535e7f381) from the `mix` function.
 
-Finally, I [thought better about the names of my constants](https://github.com/richardjwild/arctracker/commit/69fa3a46408712c2776d18fdc50e321ef8dad757) and then I [inlined the cip function](https://github.com/richardjwild/arctracker/commit/14efdbabf1c8710b0b5310432089bfdd5baa053f) and added the `-Winline` flag so that gcc would warn me if any of the inline-declared functions could not be inlined (all of them could be).
+Finally, I [thought better about the names of my constants](https://github.com/richardjwild/arctracker/commit/69fa3a46408712c2776d18fdc50e321ef8dad757) and then I [inlined the clip function](https://github.com/richardjwild/arctracker/commit/14efdbabf1c8710b0b5310432089bfdd5baa053f) and added the `-Winline` flag so that gcc would warn me if any of the inline-declared functions could not be inlined (all of them could be).
 
 [[Previous: How I Learned to Love Floating point Arithmetic|How I Learned to Love Floating point Arithmetic]] |
