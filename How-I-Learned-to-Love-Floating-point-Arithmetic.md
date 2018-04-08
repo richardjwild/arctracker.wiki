@@ -29,4 +29,4 @@ In retrospect this belief seems highly dubious. Worse, the first version of the 
 
 I then did a [bit more refactoring](https://github.com/richardjwild/arctracker/commit/efcd1942eac15aa37aca3f40259adcd47f1f4a3e) which involved me eliminating that `increment_phase_accumulator` function entirely because I felt its meaning was quite clear anyway. Finally, I [declared parameters constant](https://github.com/richardjwild/arctracker/commit/0522a4426cf4eca1fcc8589ad753cf24112e681c) wherever I could.
 
-[[Previous: Removing Pointless Features|Removing Pointless Features]] |
+[[Previous: Removing Pointless Features|Removing Pointless Features]] | [[Next: Separating Out the Mixing|Separating Out the Mixing]]
