@@ -9,3 +9,4 @@
 1. [[Extraction: Resampling]]
 1. [[Removing Pointless Features]]
 1. [[How I Learned to Love Floating-point Arithmetic]]
+1. [[Separating Out the Mixing]]
