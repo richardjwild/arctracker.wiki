@@ -6,4 +6,4 @@ The next thing I did was [remove support for the aRts soundserver](https://githu
 
 Finally, while I was in the mood for deleting things, I noticed there was [a number of unused things](https://github.com/richardjwild/arctracker/commit/1209d6c6dcb404deca0f01c97a90c774c1392b27) in the `arctracker.h` header file, so I deleted them all (including two unimplemented function declarations and one commented-out function declaration), except for the unimplemented Desktop Tracker effect commands. Although it seemed unlikely these ever would get implemented now, I left them there because they theoretically exist in some modfiles out there.
 
-[[Previous: Extraction: Resampling|Extraction: Resampling]] | [[Next: How I Learned to Love Floating-point Arithmetic|How I Learned to Love Floating-point Arithmetic]]
+[[Previous: Resampling|Resampling]] | [[Next: How I Learned to Love Floating-point Arithmetic|How I Learned to Love Floating-point Arithmetic]]
