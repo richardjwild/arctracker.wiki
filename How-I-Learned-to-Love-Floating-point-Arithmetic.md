@@ -9,7 +9,7 @@ voice->phase_accumulator += voice->phase_acc_fraction >> 16;
 voice->phase_acc_fraction -= (voice->phase_acc_fraction >> 16) << 16;
 ```
 
-Eventually I had figured out that it was performing fixed-point arithmetic: the phase accumulator was not an integral value at all; the phase increment was scaled up to give precision accurate to 1/65536, and the phase accumulator was separated into "whole number" and "fraction" parts.
+Eventually I figured out that it was performing fixed-point arithmetic: the phase accumulator was not an integral value at all; the phase increment was scaled up to give precision accurate to 1/65536, and the phase accumulator was separated into "whole number" and "fraction" parts.
 
 So this is really silly. There was a common practice of "optimisation" running through this codebase, also exhibited in the widespread use of pointer arithmetic in place of array indices, which probably isn't optimisation at all. For some reason, I used to believe that this:
 
