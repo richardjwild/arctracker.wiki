@@ -38,7 +38,7 @@ resample.c:    resample_buffer = (unsigned char *) allocate_array(BUF_SIZE, size
 resample.c:    memset(resample_buffer, 0, BUF_SIZE);
 ```
 
-This desperately needed to be made more consistent, so I [replaced BUF_SIZE with two new constants](https://github.com/richardjwild/arctracker/commit/f2bdb3668ae147343639ef81f878045de316e4a2) `AUDIO_BUFFER_SIZE_FRAMES` and `AUDIO_BUFFER_SIZE_BYTES` and modified the code to use these. That done, I then [refactored write_audio_data](https://github.com/richardjwild/arctracker/commit/39c0e1aefb98fe55b3e95748ba01aed3780b06ee) to make it more clear, which mainly involved renaming things and extracting calculations into variables. This made the function longer, but more clear.
+This desperately needed to be made more consistent, so I [replaced BUF_SIZE with two new constants](https://github.com/richardjwild/arctracker/commit/f2bdb3668ae147343639ef81f878045de316e4a2) `AUDIO_BUFFER_SIZE_FRAMES` and `AUDIO_BUFFER_SIZE_BYTES` and modified the code to use these. That done, I then [refactored write_audio_data](https://github.com/richardjwild/arctracker/commit/39c0e1aefb98fe55b3e95748ba01aed3780b06ee) to make it more clear, which mainly involved renaming things and extracting variables to hold calculation results and give them names. This made the function longer, but more clear.
 
 The next thing I wanted to change was this code in `write_audio_data`:
 
