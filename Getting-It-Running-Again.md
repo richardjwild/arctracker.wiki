@@ -126,7 +126,7 @@ Damn and blast, they must have changed the C api for ALSA. In my desperation I r
 ~/example_modfiles$ aoss arctracker cream.trk
 ```
 
-Romeo Knight's _Cream Of The Earth_ wafted out of my speakers.
+Romeo Knight's [Cream Of The Earth](https://www.youtube.com/watch?v=RVPngm2FcpY) wafted out of my speakers.
 
 ## Figuring Out What is What
 
