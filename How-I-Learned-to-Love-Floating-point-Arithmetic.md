@@ -11,7 +11,7 @@ voice->phase_acc_fraction -= (voice->phase_acc_fraction >> 16) << 16;
 
 Eventually I figured out that it was performing fixed-point arithmetic: the phase accumulator was not an integral value at all; the phase increment was scaled up to give precision accurate to 1/65536, and the phase accumulator was separated into "whole number" and "fraction" parts.
 
-This is really silly. In this codebase I noticed a common theme of "optimisation" running through it: you could also see it exhibited in the widespread use of pointer arithmetic in place of array indices, as I noted easlier. For some reason, I used to believe that this:
+This is really silly. In this codebase I noticed a common theme of "optimisation" running through it: you could also see it exhibited in the widespread use of pointer arithmetic in place of array indices, as I noted earlier. For some reason, I used to believe that this:
 
 ```
 char *some_array_ptr = some_array;
