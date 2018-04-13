@@ -11,7 +11,7 @@ voice->phase_acc_fraction -= (voice->phase_acc_fraction >> 16) << 16;
 
 Eventually I figured out that it was performing fixed-point arithmetic: the phase accumulator was not an integral value at all; the phase increment was scaled up to give precision accurate to 1/65536, and the phase accumulator was separated into "whole number" and "fraction" parts.
 
-So this is really silly. There was a common practice of "optimisation" running through this codebase, also exhibited in the widespread use of pointer arithmetic in place of array indices, which probably isn't optimisation at all. For some reason, I used to believe that this:
+So this is really silly. In this codebase, there was a common practice of "optimisation" running through it: you could also see it exhibited in the widespread use of pointer arithmetic in place of array indices, as I noted easlier. For some reason, I used to believe that this:
 
 ```
 char *some_array_ptr = some_array;
@@ -25,7 +25,7 @@ was more efficient than this:
 char value = some_array[array_index];
 ```
 
-In retrospect this belief seems highly dubious. Worse, the first version of the code is much less clear than the second version. The use of fixed-point arithmetic similarly falls into the dubious optimisation category. What was appropriate in ARM assembly language on an Acorn Archimedes in 1991 is not likely to be appropriate in C on a Core i7 in 2018. So I resolved to [replace the fixed-point arithmetic](https://github.com/richardjwild/arctracker/commit/ee0f87aaa0c63b76ad737df7fd36b8b98db76379) with floating-point, which enabled me to delete the `phase_acc_fraction` struct member, and also simplified `increment_phase_accumulator` to the point where I was confident that it could be inlined along with two other functions in `resample.c`.
+In retrospect this belief seems highly dubious. Worse, the first version of the code is much less clear than the second version. The use of fixed-point arithmetic is another example of highly dubious optimisation. What was appropriate in ARM assembly language in the early 1990s on an Acorn Archimedes is not necessarily appropriate in C on a Core i7 in 2018. So I resolved to [replace the fixed-point arithmetic](https://github.com/richardjwild/arctracker/commit/ee0f87aaa0c63b76ad737df7fd36b8b98db76379) with floating-point, which enabled me to delete the `phase_acc_fraction` struct member, and also simplified `increment_phase_accumulator` to the point where I was confident that it could be inlined along with two other functions in `resample.c`.
 
 I then did a [bit more refactoring](https://github.com/richardjwild/arctracker/commit/efcd1942eac15aa37aca3f40259adcd47f1f4a3e) which involved me eliminating that `increment_phase_accumulator` function entirely because I felt its meaning was quite clear anyway. Finally, I [declared parameters constant](https://github.com/richardjwild/arctracker/commit/0522a4426cf4eca1fcc8589ad753cf24112e681c) wherever I could.
 
