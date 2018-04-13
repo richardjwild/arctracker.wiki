@@ -53,4 +53,20 @@ if (nframes_fraction > 256) {
 
 The reason for this code is that the function is being called once per tick, but the number of sample frames per tick is a fraction, not a whole number, so this code was doing some fixed-point arithmetic to keep of the frame fraction. This made the function quite awkward, so I [pushed that responsibility up to the calling function](https://github.com/richardjwild/arctracker/commit/efc04883e35195f02f4af1b47859aecae6a4464c) so that write_audio_data could simply accept the number of frames requested and handle that. While doing that, I also noticed that the `mod_details` structure was being passed merely to get the number of channels, so I [changed the parameter](https://github.com/richardjwild/arctracker/commit/d3dcf9f28b2e39e4c814c00001070f1a92468e97) to accept that instead. I also [renamed the parameters](https://github.com/richardjwild/arctracker/commit/4a0fc12e2bd8a817bc4ad312c0859656850429da) to write_audio_data. One of the many things I wanted to change in this codebase was to remove all the `p_` prefixes to the function parameter names. Finally, I [moved the channel buffer offset calculation](https://github.com/richardjwild/arctracker/commit/1655c49fb15a855a812ddf7e64a58ad8f2be3cae) in the hope this would make it more clear what was going on.
 
+With all this done, I felt like the site was clean enough for me to [tackle the big one](https://github.com/richardjwild/arctracker/commit/ffbd730aaafa1e974c0c024feee26dccc64836b8). I created a new file `audio_api.h` which effectively defined an interface:
+
+```
+#ifndef INCLUDE_AUDIO_API_H
+
+typedef struct {
+    void (*write_audio)(__int16_t *audio_buffer);
+} audio_api_t;
+
+#define INCLUDE_AUDIO_API_H
+
+#endif
+```
+
+I created a new module `oss.c`/`oss.h` which presented a single public function `initialise_oss`. This opened and set up the audio device with code moved from `initialise.c` and returned an instance of the `audio_api_t` struct. The `write_audio` function pointer was set up to point at a private function inside `oss.c`. This was how I intended to implement my strategy pattern approach. I then changed `play_module` to accept an `audio_api_t` instance instead of the audio handle, and made it call `write_audio` to output the contents of the audio buffer. In this way `play_mod.c` became completely ignorant of the audio api that was being used, I hid it behind an abstraction of my own. It took surprisingly little debugging before I got this change to work (I expected much worse).
+
 [[Previous: Separating Out the Mixing|Separating Out the Mixing]] |
