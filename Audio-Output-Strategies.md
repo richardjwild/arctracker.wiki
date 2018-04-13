@@ -22,7 +22,7 @@ The result of the good work so far naturally drew my attention to the `write_aud
     }
 ```
 
-I especially liked the `/* this should not happen */. Yeah, right. So I wanted to replace this with some kind of strategy, but to give this refactoring the best chance of success first I had to clean up the code around it. The first problem was all this calculating concerning `BUF_SIZE`. It was quite confused, seemingly being treated in places as the buffer size in bytes, and in other places as the buffer size in frames:
+I especially liked the `/* this should not happen */.` Yeah, right. So I wanted to replace this with some kind of strategy, but to give this refactoring the best chance of success first I had to clean up the code around it. The first problem was all this calculating concerning `BUF_SIZE`. It was quite confused, seemingly being treated in places as the buffer size in bytes, and in other places as the buffer size in frames:
 
 ```
 $ grep BUF_SIZE *.c
