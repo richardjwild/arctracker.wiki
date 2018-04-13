@@ -6,7 +6,7 @@
 1. [[Automake and Autoconf]]
 1. [[Fixing the Warnings]]
 1. [[Let The Refactoring Begin]]
-1. [[Extraction: Resampling]]
+1. [[Resampling]]
 1. [[Removing Pointless Features]]
 1. [[How I Learned to Love Floating-point Arithmetic]]
 1. [[Separating Out the Mixing]]
