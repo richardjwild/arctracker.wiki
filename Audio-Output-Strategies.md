@@ -67,7 +67,19 @@ typedef struct {
 #endif
 ```
 
-I created a new module [a new module](https://github.com/richardjwild/arctracker/blob/ffbd730aaafa1e974c0c024feee26dccc64836b8/oss.c) `oss.c`/`oss.h` which presented a single public function `initialise_oss`. This function would open the audio device, set it up using code moved from `initialise.c`, and return an instance of the `audio_api_t` struct with the `write_audio` function pointer set pointing at a private function inside `oss.c`. This was how I intended to implement my strategy pattern approach. I then changed `play_module` to accept an `audio_api_t` instance instead of the audio handle, and made it call `write_audio` to output the contents of the audio buffer. In this way `play_mod.c` became completely ignorant of the audio api that was being used, I hid the audio api behind an abstraction of my own. It took surprisingly little debugging before I got this change to work (I expected much worse).
+I created a new module [a new module](https://github.com/richardjwild/arctracker/blob/ffbd730aaafa1e974c0c024feee26dccc64836b8/oss.c) `oss.c`/`oss.h` which presented a single public function `initialise_oss`:
+
+```
+#include "audio_api.h"
+
+static int audio_handle;
+static int audio_buffer_size_bytes;
+static audio_api_t oss_audio_api;
+
+audio_api_t initialise_oss(long p_sample_rate, int audio_buffer_frames);
+```
+
+This function would open the audio device, set it up using code moved from `initialise.c`, and return an instance of the `audio_api_t` struct with the `write_audio` function pointer set pointing at a private function inside `oss.c`. This was how I intended to implement my strategy pattern approach. I then changed `play_module` to accept an `audio_api_t` instance instead of the audio handle, and made it call `write_audio` to output the contents of the audio buffer. In this way `play_mod.c` became completely ignorant of the audio api that was being used, I hid the audio api behind an abstraction of my own. It took surprisingly little debugging before I got this change to work (I expected much worse).
 
 With this done, some opportunities for improvement immediately showed themselves. First, I [added a member to the audio_api_t structure](https://github.com/richardjwild/arctracker/commit/991f8b6204f68e138610feacbb93df65caae4503) to hold the audio buffer size, so that I no longer had to refer to the constant everywhere. I also [extracted a function](https://github.com/richardjwild/arctracker/commit/44c73ff45af39afc69d2ba2679805a675176707e) to calculate the channel buffer offset and declared the counter for the loop inline (ever since C99 we have been able do that, but I did not know that at the time).
 
