@@ -12,7 +12,7 @@ typedef struct
 stereo_frame_t apply_gain(unsigned char mu_law_sample, channel_info *voice);
 ```
 
-I also altered [write_audio.c](https://github.com/richardjwild/arctracker/blob/3cce20caf6d32963f19e6c9e880c9d07315adca6/write_audio.c) to use the new `apply_gain` function, which cleaned up the code nicely.
+and I altered [write_audio.c](https://github.com/richardjwild/arctracker/blob/3cce20caf6d32963f19e6c9e880c9d07315adca6/write_audio.c) to use the new `apply_gain` function, which cleaned up the code nicely.
 
 Next I made gain.c [responsible for the master gain](https://github.com/richardjwild/arctracker/commit/05f209ea3a5d89f722444039b911fbc68d786580). Then I [moved responsibility for stereo panning](https://github.com/richardjwild/arctracker/commit/62d952c7e70778d57e538efed23502b6c6ad3b1b) there as well, which meant that I no longer needed to store `left_gain` and `right_gain` in the `channel_info` struct and could replace it with a number indicating the panning (1 for hard left, 7 for hard right).
 
