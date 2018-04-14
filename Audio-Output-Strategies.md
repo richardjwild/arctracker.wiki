@@ -93,4 +93,4 @@ When I was done, it [looked like this](https://github.com/richardjwild/arctracke
 
 I was very happy with this piece of work. The only place where code was being switched in and out by `#ifdef HAVE_LIBASOUND` directives now was inside `alsa.c`, and was done in such a way that `initialise_alsa` returned an error "ALSA playback is not available" if it was unavailable and the user requested it. This, I felt, was the _right way_ to handle feature toggles: to fully capture the toggled code in a single block, rather than sprinkling optional code blocks throughout the codebase.
 
-[[Previous: Separating Out the Mixing|Separating Out the Mixing]] |
+[[Previous: Separating Out the Mixing|Separating Out the Mixing]] | [[Next: Gain and Stereo|Gain and Stereo]]
