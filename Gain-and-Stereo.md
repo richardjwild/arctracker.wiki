@@ -1,7 +1,5 @@
 In the previous chapter I had threatened to extract the gain/volume adjustment and stereo panning into its own module, so I decided the time had come to [do just that](https://github.com/richardjwild/arctracker/commit/3cce20caf6d32963f19e6c9e880c9d07315adca6). There were quite a lot of changes in that commit, but in a nutshell I created a new compilation unit [gain.c](https://github.com/richardjwild/arctracker/blob/3cce20caf6d32963f19e6c9e880c9d07315adca6/gain.c) with associated [header file](https://github.com/richardjwild/arctracker/blob/3cce20caf6d32963f19e6c9e880c9d07315adca6/gain.h) defining these:
 
-![gain.h](https://lh3.googleusercontent.com/0ynSfL532gCu9oUesS3gcVTPRamH4bZKela8Jjij9_p5MEH1yv4BJpnZmDnsnlelP03DCWuQeRY02Bj_YIOHAZsRR_apl8wk4x4MR4w_y2k_WWAvRnScfgpodDwqGs_nuSJhWRVEEXT3mujURAOZgIoSylCwa_w_n1Hbx7v_zZd5pae5QsJGCCTLQdp5kgzzTwFYerOBO6IL1Fcam3JJdQ5qoIYiujEIuJGVROa56mxgCVSOe_BayQdlr0nhv2AtKEd0-SL4C99UiexlMuM1Qy1g6uMnXnK_DjpRGjdk9-NjITZ4pnwlTL0fzsbiwcJc4mb00Ep_utDYZLnIWqsFAbPj5B1-8CCZ-B4-BF-OTN9usYil-0DhOZud6v56gC436ZVQaNouTE_A3xpUkaMjKgcYsNbdhpwYgRM_KkkKc0MRO-ruXwpVQoXNHYn3cGvelxNx_DKVuNR6o7nffu5ftLmBJVPWxvOdAGaFKneNF0731G8xhRRrdvgFTejkiSqCRfidLGrOiP0rmqQNTi_cc0N7RAOGaoNxId25c4wZExtZxBD1txv8fD5o_vqPj4NPOL6FfvwHmbPxw1uiKgSQOUvCkk9Un3JYP5J1wHk=w652-h239-no)
-
 ```
 #include "play_mod.h"
 
