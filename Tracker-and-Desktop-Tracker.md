@@ -2,7 +2,7 @@ Tracker was a big deal for me when it came out on the Archimedes. Prior to that 
 
 But I didn't care; I was like 15 years old and I didn't even notice these limitations at the time. I didn't really have audio equipment good enough to show them up anyway. Tracker let me create music and I loved it.
 
-A couple of years later The Serial Port (now renamed Vertical Twist) released a successor called Desktop Tracker written by Jason Tribbeck and Christopher Thivend:
+A couple of years later The Serial Port (now renamed Vertical Twist) released a successor called [Desktop Tracker](http://www.tribbeck.com/software/sonor/dtt/) written by Jason Tribbeck and Christopher Thivend:
 
 ![Desktop Tracker](https://lh3.googleusercontent.com/Jgys-ayQBl9ekTNLFgcMfN49e3b1ub87v-4cVyTJD44-XNIdtjS9RnmxzA12A3Myj-9vJqOu8aVhvSJOyHcs_1vE7hDciJFvwf-SlPFt1SBO_dbYbSCEuV2Ze6FIX1emzPbbB6jc2YOKPCy94DJ88bz3Zn5TyybnHYa83U2WR5exb0w5QQwl13Sdsu6MlpMmKGW6rYd3UBlPo5DegvSBCWc_WQhvreEzmkOdKgxhOtl6b21oQOnutSj8N_Q747aSOQcm8WrTCA6210pmLQOgcVeeSfhRUVXUx1YU0HbwdXrHgx1hzYxWWbWLgYw-ypZy8rMmDFHm9WRFy8dEFMO6y4c7Erl8bNZuW9MNHa3hXnDa3oKN12hL3qdJ1xLY7BC033tTOu_C2QxmPGF6h1-ivClF9nEFoTeVqq99PdiITO0j5EDuQcnUWwpSu6Y5vhpP55YU90jgNCMcyx5Gb8sZbt-iPXvwmu2MyWCkUcZbcafTuh2IF_Ifb-tnaVNOlADqcQXRjL91GSChgAD-G7N3p3SyimgBcjyYJUZkMyZOCnJ8kYuY2X6r6XDscdwn8kTrFDQs3sCdRXsLBrl8UB1c8pCNLjmxFMJdrUbU534=w542-h342-no)
 
