@@ -11,3 +11,4 @@
 1. [[How I Learned to Love Floating-point Arithmetic]]
 1. [[Separating Out the Mixing]]
 1. [[Audio Output Strategies]]
+1. [[Gain and Stereo]]
