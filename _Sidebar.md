@@ -12,3 +12,4 @@
 1. [[Separating Out the Mixing]]
 1. [[Audio Output Strategies]]
 1. [[Gain and Stereo]]
+1. [[Fixing Some Bugs]]
