@@ -36,4 +36,4 @@ void write_frames_for_channel(channel_info *voices, const int channel, const lon
 }
 ```
 
-[[Previous: Audio Output Strategies|Audio Output Strategies]] | 
+[[Previous: Audio Output Strategies|Audio Output Strategies]] | [[Next: Fixing Some Bugs|Fixing Some Bugs]]
