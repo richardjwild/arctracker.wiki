@@ -36,4 +36,8 @@ audio_api_t oss_audio_api = {
 };
 ```
 
-[[Previous: Gain and Stereo]] | 
+Next I turned my attention to the playback being slightly cut off at the end of the tune. I reasoned that this was probably due to the application either not writing all the remaining audio data to the device, or not flushing the audio buffer, or a combination of both, so I [added a finish function](https://github.com/richardjwild/arctracker/commit/f3a29ed5aaf55520ca613d89f86de9bf6a1f272a) to the audio API which calls `snd_pcm_close` for ALSA, and simply closes the file for OSS playback, and then made sure to call `finish()` when playback ends. I noticed also that the main loop in `play_module` could exit with some frames in the channel buffer unwritten, so I [made sure](https://github.com/richardjwild/arctracker/commit/873cf6432243f8894a0c88cda2a1ff7187f84159) to [mix and send](https://github.com/richardjwild/arctracker/commit/4fcfbeb06eb406e81832de721086540508ee52d2) the data remaining in the channel buffer, which required adding another parameter to `write_audio` as well. Now the song was playing all the way to the finish when played back through OSS, but not through ALSA. The complete fix for the latter was achieved when I added a call to `snd_pcm_drain` just before calling `snc_pcm_close`.
+
+
+
+[[Previous: Gain and Stereo|Gain and Stereo]] | 
