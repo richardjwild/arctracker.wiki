@@ -1,7 +1,7 @@
 So far, apart from early on fixing some warnings, I had stuck to refactoring only. I had changed the code while trying to keep its behaviour the same. When refactoring, you normally rely on your regression suite to ensure that your changes have not inadvertently changed the behaviour of the program, but Arctracker was developed long before I learned about TDD and it did not have any automated tests, so regression test was to compile it and play a module to ensure the behaviour was still correct. I still stuck to making small incremental changes. But there were some obvious bugs in the program that were bothering me sufficiently that I decided now was the time to fix them. They were:
 
-1. The ALSA playback was very unreliable: most of the time it would fail to begin with a "broken pipe" error.
-1. The audio playback did not begin at the beginning of the stream: the first fraction of a second of sound would be lost.
+1. The ALSA playback was very unreliable: most of the time it would fail with a "broken pipe" error before it began.
+1. The audio playback did not begin at the beginning of the song: the first fraction of a second of sound would be lost.
 1. Similarly, the last fraction of second of sound at the end of playback would also be lost.
 
 The first issue, while the most serious, was also the [easiest to fix](https://github.com/richardjwild/arctracker/commit/7331ae9d0f03aaf67b81d328dbe5eca06b3c2b6e). It turned out that I was wrong in thinking when `snd_pcm_writei` returned a negative value that the program needs to fail: this condition indicates a buffer underrun or overrun and, instead, the recommended action is to call `snd_pcm_recover`:
