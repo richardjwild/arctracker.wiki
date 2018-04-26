@@ -4,7 +4,7 @@ So far, apart from early on fixing some warnings, I had stuck to refactoring onl
 1. The audio playback did not begin at the beginning of the song: the first fraction of a second of sound would be lost.
 1. Similarly, the last fraction of second of sound at the end of playback would also be lost.
 
-The first issue, while the most serious, was also the [easiest to fix](https://github.com/richardjwild/arctracker/commit/7331ae9d0f03aaf67b81d328dbe5eca06b3c2b6e). It turned out that I was wrong in thinking when `snd_pcm_writei` returned a negative value that the program needs to fail: this condition indicates a buffer underrun or overrun and, instead, the recommended action is to call `snd_pcm_recover`:
+The first issue, while the most serious, was also the [easiest to fix](https://github.com/richardjwild/arctracker/commit/7331ae9d0f03aaf67b81d328dbe5eca06b3c2b6e). It turned out that I was wrong in thinking that the program should bomb out when `snd_pcm_writei` returned a negative value. This condition indicates a buffer over/underrun and, instead, the recommended action is to call `snd_pcm_recover`:
 
 ```
 snd_pcm_sframes_t frames_written = snd_pcm_writei(
