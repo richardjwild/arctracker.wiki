@@ -45,4 +45,6 @@ void trigger_new_note(
 ```
 While I was doing this I noticed that the `repeat_offset` field in the `voice_info` struct was not actually used for anything, so [I deleted it](https://github.com/richardjwild/arctracker/commit/7667af5c3530e1d2f64b986925588b0535e8d0ca). I also [renamed sample_length to sample_end](https://github.com/richardjwild/arctracker/commit/5d5e1555870696a230e6eb988bea28996ef8eac8) to disambiguate it from the similarly named field in the `sample_info` struct.
 
+I felt the time was right now for a [grand renaming of types](https://github.com/richardjwild/arctracker/commit/2f6a433fdb1b7e83ffc13fb4c77e0f0481715120) which I had been itching to do for a while. Another thing I had been itching to do was to remove that stupid `yn` type [so](https://github.com/richardjwild/arctracker/commit/1da50726448adf769674a896990cc3d39f097ac6) [I](https://github.com/richardjwild/arctracker/commit/2795d2ea74eaa74c01972059be68629cff21e3dd) [did](https://github.com/richardjwild/arctracker/commit/c102e95f7d00102ece4726932a8e2feea19c7cd2) [just](https://github.com/richardjwild/arctracker/commit/e06526c7114257ed41c84af46165d5ad65e83521) [that](https://github.com/richardjwild/arctracker/commit/4d6b44237a3c302afea743c037ee9571d02073a6).
+
 [[Previous: Fixing Some Bugs|Fixing Some Bugs]] |
