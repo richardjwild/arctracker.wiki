@@ -43,5 +43,6 @@ void trigger_new_note(
 			: (sample.volume * 2) + 1;
 }
 ```
+While I was doing this I noticed that the `repeat_offset` field in the `voice_info` struct was not actually used for anything, so [I deleted it](https://github.com/richardjwild/arctracker/commit/7667af5c3530e1d2f64b986925588b0535e8d0ca). I also [renamed sample_length to sample_end](https://github.com/richardjwild/arctracker/commit/5d5e1555870696a230e6eb988bea28996ef8eac8) to disambiguate it from the similarly named field in the `sample_info` struct.
 
 [[Previous: Fixing Some Bugs|Fixing Some Bugs]] |
