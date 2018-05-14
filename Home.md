@@ -20,4 +20,4 @@ Very recently Arctracker came back to my mind again, as it occurred to me that i
 ### [[Audio Output Strategies]]
 ### [[Gain and Stereo]]
 ### [[Fixing Some Bugs]]
-### [[Triggger Warning]]
+### [[Trigger Warning]]
