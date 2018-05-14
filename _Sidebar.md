@@ -13,3 +13,4 @@
 1. [[Audio Output Strategies]]
 1. [[Gain and Stereo]]
 1. [[Fixing Some Bugs]]
+1. [[Trigger Warning]]
