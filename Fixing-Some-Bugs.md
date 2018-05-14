@@ -40,4 +40,4 @@ Next I turned my attention to the playback being slightly cut off at the end of 
 
 The missing audio at the beginning of playback was more difficult to understand. The audio data was undoubtedly being written, so why would it get chopped off? Since I had fixed the "broken pipe" problem with ALSA playback, it was now exhibiting a strange problem wherein playback was usually delayed by a short and random period of clicky noise, like it was playing back some uninitialised data in the audio buffer for a few cycles. I'd love to say that I got to the bottom of the issue, but I never did. Instead I ameliorated the issue by [writing sixteen buffers' worth of silence](https://github.com/richardjwild/arctracker/commit/2a654b7eaeafdd2d91704f1c62330a484faa6f55) before playback begins, which seemed to avoid any clicks or pops in ALSA and also ensured that playback began at the start of the tune.
 
-[[Previous: Gain and Stereo|Gain and Stereo]] | 
+[[Previous: Gain and Stereo|Gain and Stereo]] | [[Next: Trigger Warning|Trigger Warning]]
