@@ -6,6 +6,6 @@ There was some code that really confused me:
 ```
 p_current_voice->note_currently_playing += (13 - sample.note);
 ```
-For the life of me I couldn't figure out what that was supposed to do. I had to consult the [Desktop Tracker manual](http://www.tribbeck.com/software/sonor/dtt/manual/main.html) which thankfully is still preserved on Jason Tribbeck's home page to work out that it is a [note transpose amount](https://github.com/richardjwild/arctracker/commit/463c106d2a3a31f928b0afe34ba76fa8a6b0501f) that can be applied to samples if they weren't all sampled at the same note. Tracker did not have this feature.
+For the life of me I couldn't figure out what that was supposed to do. I had to consult the [Desktop Tracker manual](http://www.tribbeck.com/software/sonor/dtt/manual/main.html) which, thankfully, is still preserved on Jason Tribbeck's home page, to discover out that it is a note transpose amount that can be applied to samples if they weren't all sampled at the same note. Tracker did not have this feature. I [rearranged the logic](https://github.com/richardjwild/arctracker/commit/463c106d2a3a31f928b0afe34ba76fa8a6b0501f) so that I could rename the `note` field to `transpose` and simply add it to note being triggered by the event.
 
 [[Previous: Fixing Some Bugs|Fixing Some Bugs]] |
