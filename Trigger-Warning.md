@@ -1,1 +1,3 @@
+The code for dealing with audio output was in pretty good shape by now, and probably past the point of diminishing returns where the effort of further refactoring is not worth the benefit it yields. It was time to turn my attention to other parts of the codebase. But first, I [removed the SIGINT handler code](https://github.com/richardjwild/arctracker/commit/d2d4a931c346fdf92a705f93e17a02377e506367) because it was making things worse, not better: sometimes interrupting the program would leave it still running, and you would be forced to send SIGKILL instead. I didn't understand the bug but it was clearly better before I put the code in, so I took it out again.
+
 [[Previous: Fixing Some Bugs|Fixing Some Bugs]] |
