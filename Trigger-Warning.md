@@ -14,6 +14,34 @@ Now, the number of `if` blocks in `set_new_note` was a clear indication that thi
 
 I then [renamed get_new_note](https://github.com/richardjwild/arctracker/commit/1d1284581f546f5d53e0a0fde932f4037d5fc0ee) set `set_new_note` although this change was not going to last long, because in the [very next commit](https://github.com/richardjwild/arctracker/commit/7f3e322e3ed33255e88f5b3e338084631f95011d) I renamed it again to `trigger_new_note`. I was groping my way towards what the _real_ purpose of this function ought to be.
 
-There remained [one more bit of curious logic](https://github.com/richardjwild/arctracker/commit/e93ab03b68d6a6fbeae16d71bf9891eee911b781) where it would silence the channel if the new note sample number referred to an empty sample slot. It's likely this was some undocumented behaviour of one of the old SoundTrackers that someone repurposed as a note-off command in one of their songs. (Why they didn't use a `C00` command to set the volume to zero like everybody else does, I have no idea). Now we all have to implement the same behaviour in order to stay compatible. (Obviously, the only reason I know about this is because I have one modfile in my possession that does this). Anyway, I kicked this logic up to the calling function as well.
+There remained [one more bit of curious logic](https://github.com/richardjwild/arctracker/commit/e93ab03b68d6a6fbeae16d71bf9891eee911b781) where it would silence the channel if the note-on event referred to an empty sample slot. It's likely this was some undocumented behaviour of one of the old SoundTrackers that someone repurposed as a note-off command in one of their songs. (Why they didn't use a `C00` command to set the volume to zero like everybody else does, I have no idea). Now we all have to implement the same behaviour in order to stay compatible. (Obviously, the only reason I know about this is because I have one modfile in my possession that does this). Anyway, I kicked this logic up to the calling function as well.
+
+I then [cleaned up the trigger_new_note function](https://github.com/richardjwild/arctracker/commit/b88acaf2426e563f0f52935001e2957b879f1a1c). By the time I was done with it, it looked like this:
+```
+void trigger_new_note(
+		current_event event,
+		sample_details sample,
+		channel_info *voice,
+		unsigned int *periods,
+		module_type p_module_type)
+{
+	voice->channel_playing = true;
+	voice->sample_pointer = sample.sample_data;
+	voice->phase_accumulator = 0.0;
+	voice->repeat_offset = sample.repeat_offset;
+	voice->repeat_length = sample.repeat_length;
+	voice->arpeggio_counter = 0;
+	voice->note_currently_playing = event.note + sample.transpose;
+	voice->period = periods[voice->note_currently_playing];
+	voice->target_period = voice->period;
+	voice->sample_repeats = sample_repeats(sample, p_module_type);
+	voice->sample_length = voice->sample_repeats
+			? sample.repeat_offset + sample.repeat_length
+			: sample.sample_length;
+	voice->gain = p_module_type == TRACKER
+			? sample.volume
+			: (sample.volume * 2) + 1;
+}
+```
 
 [[Previous: Fixing Some Bugs|Fixing Some Bugs]] |
