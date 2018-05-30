@@ -4,4 +4,4 @@ The first thing was the determination for whether or not a sample repeats. This 
 
 Having figured out my next direction of attack, I [gave the same treatment to the default sample volume](https://github.com/richardjwild/arctracker/commit/8d28ea26c5adb9ca3267138679b910e9cfbb749c) which ranges from 0-255 in a Tracker module and 0-127 in a Desktop Tracker module. This done, I was able to [remove the module type parameter](https://github.com/richardjwild/arctracker/commit/d8ba7cb9f4fa3899a5ec8887af24a8c00283a109) from the `trigger_new_note` function, which was exactly the sign of success I was looking for. I also [deleted the comment](https://github.com/richardjwild/arctracker/commit/31cfca4bf9ff41adf3218177d89ffc23f9c33a27) from the function, because it was lying by now anyway.
 
-[[Previous: Trigger Warning|Trigger Warning]] | 
+[[Previous: Trigger Warning|Trigger Warning]] | [[Next: Play Module]|[Play Module]]
