@@ -10,4 +10,4 @@ Now it was time to tackle a big change. The program arguments were another data 
 
 Now I was on a roll with removing unnecessary things, so I went further and [removed the arguments](https://github.com/richardjwild/arctracker/commit/aa6e6011bd5a6561db1a42b74d13155b17e05654) from the `initialise_oss` and `initialise_alsa` functions. There were a few [unused include directives](https://github.com/richardjwild/arctracker/commit/d3d5cec3cca0deacad1d578c0557aef71ae056b8) in `arctracker.c` so they went as well. Finally I added `exit(EXIT_SUCCESS)` to the `main` function [so that the Portability Police will not come knocking on my door](https://github.com/richardjwild/arctracker/commit/75604dbb12281683ea851fe13aba3ac466c62ae9).
 
-[[Previous: No Special Cases|No Special Cases]] | [[Next: Reading the File Into Memory|Reading the File Into Memory]]
+[[Previous: No Special Cases|No Special Cases]] | [[Next: Reading the File|Reading the File]]
