@@ -38,6 +38,4 @@ audio_api_t initialise_audio_api()
 }
 ```
 
-(I made up my mind later to move the `initialise_audio_api` function. I didn't feel like it belonged there).
-
 [[Previous: Arguments|Arguments]] | 
