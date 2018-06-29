@@ -38,4 +38,8 @@ audio_api_t initialise_audio_api()
 }
 ```
 
+I was not quite done yet though. It made more sense to pass the whole `mapped_file_t` struct to the [read_tracker_file and read_desktop_tracker_file](https://github.com/richardjwild/arctracker/commit/968cd778bcd70d11697d6972f8220540c6b30215) functions so I did that. There were some unused things in `read_mod.c` so [I removed them](https://github.com/richardjwild/arctracker/commit/5aba58af3f6d86df9f3baa6fd90e7c7be8aefcb6) and for good measure I [removed all the #ifdef DEVELOPING](https://github.com/richardjwild/arctracker/commit/372893cce9f31688bc66db9f9b5f6debc779094f) blocks that were cluttering up the code terribly.
+
+One last thing, I noticed that the command options in the readme file were wrong so [I corrected them](https://github.com/richardjwild/arctracker/commit/5004a721f6d72317ed4935261400fb45c525d228).
+
 [[Previous: Arguments|Arguments]] | 
