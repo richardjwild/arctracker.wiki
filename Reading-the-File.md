@@ -42,4 +42,4 @@ I was not quite done yet though. It made more sense to pass the whole `mapped_fi
 
 One last thing, I noticed that the command options in the readme file were wrong so [I corrected them](https://github.com/richardjwild/arctracker/commit/5004a721f6d72317ed4935261400fb45c525d228).
 
-[[Previous: Arguments|Arguments]] | 
+[[Previous: Arguments|Arguments]] | [[Next: Use the Standard Libraries!|Use the Standard Libraries!]]
