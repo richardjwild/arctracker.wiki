@@ -1,1 +1,3 @@
+While looking at the code for reading in a modfile, I noticed a function `read_nchar` which would copy a given number of characters from one memory location to another, and optionally add a null-terminator. With the null-terminator option disabled that sounded basically exactly the same as what `memcmp` does in the standard library, so [I tried replacing it](https://github.com/richardjwild/arctracker/commit/56f96c305ad031012d9deb0c1e6a3605443c0c31) and lo and behold, it worked. This gave me my idea for what to do next.
+
 [[Previous: Reading the File|Reading the File]] |
