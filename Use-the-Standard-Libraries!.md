@@ -4,4 +4,8 @@ Before I started though I [reformatted search_tff](https://github.com/richardjwi
 
 Next, I turned my attention to another spurious function in there called `read_nbytes`. This was such a close analogue of `memcpy` that it could be directly replaced, so [I did that](https://github.com/richardjwild/arctracker/commit/ffde466f7e6bbbecfac1657f194c6da01c387965) and deleted it, while taking the opportunity to rename the parameters to `get_samples` at the same time.
 
+The `get_sample_info` function was returning a status code; by now you will know that I hate that. It was accepting a `sample_t` structure and then populating it, so instead I [had it return the struct directly](https://github.com/richardjwild/arctracker/commit/dc36d9114281895308ec3661f44f900a30d446e5) which enabled me to remove one of its parameters.
+
+I mentioned that `read_nchar` had a boolean argument that made it add a null-terminator to the end of the copied string when set to true. I figured that this would be better done with `strncpy` from the standard library, although that did mean I needed to take care to ensure the null-terminator would always be present, because `strncpy` will not add a null-terminator when the length of the string equals or exceeds the specified length (the 'n' part of 'strncpy'). The simplest way to do with was [to initialise the whole struct to zeros](https://github.com/richardjwild/arctracker/commit/db66e22182a9b91bd56f2721566590e74551bda3) which allowed me to replace `read_nchar` when setting a sample's name.
+
 [[Previous: Reading the File|Reading the File]] |
