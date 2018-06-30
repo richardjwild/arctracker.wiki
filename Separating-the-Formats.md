@@ -11,4 +11,44 @@ typedef struct {
 } module_format;
 ```
 
+The idea is quite simple. I intended to pass an array of all the supported formats to the `read_mod` function, and it would loop through them all and call `is_this_format` for each in turn on the mapped modfile until one of them returns `true`. The one that says "yes!" would then have its `read_module` function called to return the `module_t` struct. In this way, `read_mod.c` became completely agnostic of the modfile format: it no longer had any dependency on either `tracker_module.h` or `desktop_tracker_module.h`. Instead, the main function in `arctracker.c` assembled all the supported formats:
+
+```
+int main(int argc, char *argv[])
+{
+    read_configuration(argc, argv);
+    module_format formats[] = {tracker_format(), desktop_tracker_format()};
+    module_t module = read_file(formats, 2);
+    audio_api_t audio_api = initialise_audio_api();
+    play_module(&module, audio_api);
+    audio_api.finish();
+    exit(EXIT_SUCCESS);
+}
+```
+
+This meant that the `read_file` function now looked like this, which I thought was particularly clean:
+
+```
+module_t read_file(module_format *formats, int no_formats)
+{
+    mapped_file_t file = load_file(configuration().mod_filename);
+
+    for (int i = 0; i < no_formats; i++)
+    {
+        module_format format = formats[i];
+        if (format.is_this_format(file))
+        {
+            module_t module = format.read_module(file);
+            printf("File is %s format.\n", module.format_name);
+            printf("Module name: %s\nAuthor: %s\n", module.name, module.author);
+            return module;
+        }
+    }
+
+    error("File type not recognised");
+}
+```
+
+As was the case when I applied the same treatment to the audio APIs, I was surprised to discover that once the code compiled, it worked first time. Implementing runtime polymorphism in C is easier than I would have guessed.
+
 [[Previous: Reading the File|Reading the File]]
