@@ -51,4 +51,4 @@ module_t read_file(module_format *formats, int no_formats)
 
 As was the case when I applied the same treatment to the audio APIs, I was surprised to discover that once the code compiled, it worked first time. Implementing runtime polymorphism in C is easier than I would have guessed.
 
-[[Previous: Reading the File|Reading the File]]
+[[Previous: Use the Standard Libraries!|Use the Standard Libraries!]]
