@@ -12,4 +12,4 @@ There were a few more calls remaining to `search_tff` so I [removed one of them]
 
 I was overjoyed at this point to notice that I had also removed the last remaining reference to the hated `return_status` enum, and so I was finally able [to delete that as well](https://github.com/richardjwild/arctracker/commit/df3c1c18e04b39a8e58368afdf574443ae491b14). Time to crack open a beer!
 
-[[Previous: Reading the File|Reading the File]] |
+[[Previous: Reading the File|Reading the File]] | [[Next: Separating the Formats|Separating the Formats]]
