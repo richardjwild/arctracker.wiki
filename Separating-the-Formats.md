@@ -102,4 +102,4 @@ This change also cleaned up some of the code in `play_mod.c` quite a bit too. I 
 
 On a whim I [went on a renaming tear](https://github.com/richardjwild/arctracker/commit/0ef1d789617698f92c67e885b0cc76d1d8ae8a48) and moved the macro definitions for the Tracker module chunk names to `tracker_module.h`. With that in mind, I went and [moved the effect code macro defintions](https://github.com/richardjwild/arctracker/commit/bbab09bd9f5f937b0cd45e7283f29f89be6f8674) into the appropriate header files, and went on to [clean up the main header file](https://github.com/richardjwild/arctracker/commit/1d2d33576217d3998eaae0c49bf4f2548cb6afcc) and finished by [reformatting it](https://github.com/richardjwild/arctracker/commit/5ddb7fc782a3bf5bce3b7466b616b1f841e00f8e).
 
-[[Previous: Use the Standard Libraries!|Use the Standard Libraries!]]
+[[Previous: Use the Standard Libraries!|Use the Standard Libraries!]] | [[Next: Console|Console]]
