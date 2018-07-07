@@ -51,4 +51,8 @@ module_t read_file(module_format *formats, int no_formats)
 
 As was the case when I applied the same treatment to the audio APIs, I was surprised to discover that once the code compiled, it worked first time. Implementing runtime polymorphism in C is easier than I would have guessed.
 
+Unrelated to this work, but while doing it I noticed that arctracker segfaulted when loading one particular modfile, so I found the problem [and fixed it](https://github.com/richardjwild/arctracker/commit/280209ca6bede7aaeeb7c255c6e21089d855ddce).
+
+I had successfully removed all knowledge of the file formats from the `read_mod.c` module, but knowledge of the difference remained in `play_mod.c`. Mainly it was to do with handling effects. The Tracker effect commands were largely a subset of the Desktop Tracker ones, and the common ones were all handled the same, so there was no great difficulty here. The other main difference is that Desktop Tracker modules can have up to four effects per event while Tracker modules can have only one. The first thing I did was [create an enumeration of effects commands](https://github.com/richardjwild/arctracker/commit/2f3a5286087df530dfe202009577782efbedef67) that could cover both types of module format, and add functions in `tracker_module.c` and `desktop_tracker_module.c` for mapping between the format-specific effect codes to my enum. Initially I thought that I wanted a polymorphic abstraction of these functions in the `module_t` struct, although I subsequently changed my mind about that.
+
 [[Previous: Use the Standard Libraries!|Use the Standard Libraries!]]
