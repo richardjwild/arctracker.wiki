@@ -19,3 +19,4 @@
 1. [[Reading the File]]
 1. [[Use the Standard Libraries!]]
 1. [[Separating the Formats]]
+1. [[Console]]
