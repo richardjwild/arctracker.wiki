@@ -27,4 +27,6 @@ Author: Converted From Amiga
 Playing position 3 of 27
 ```
 
+I had the thought that I would put the code that prints the patterns into a module of its own, [so I created a compilation unit](https://github.com/richardjwild/arctracker/commit/3787be8660603aed95972968acaca2543e8b35df) called `pianola.c` and moved the relevant code into it. This usefully cut some code from `play_mod.c`. However, in my very next commit I decided to [rename the compilation unit](https://github.com/richardjwild/arctracker/commit/69101a30150a5a0bcf69ba4d8b1647a037206a40) to `console.c` because after surveying what was left in `play_mod.c` I found I wanted to move the position indicator into there as well.
+
 [[Previous: Separating the Formats|Separating the Formats]]
