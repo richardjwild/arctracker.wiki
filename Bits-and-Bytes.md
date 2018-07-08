@@ -41,4 +41,25 @@ int high_nybble(const __uint8_t octet)
 }
 ```
 
+But I had already defined macros that did a similar job in other modules. This had clearly become a function in its own right, so [I created a new header file](https://github.com/richardjwild/arctracker/commit/e82b792fbd8d1a7c1e8d5f2d075d7ef134fc570d) called `bits.h`. I converted the `low_nybble` and `high_nybble` functions to macros and put all of them in there:
+
+```
+#define MASK_AND_SHIFT_RIGHT(value, mask, shift) \
+(((unsigned int) (value) >> (unsigned int) (shift)) & (unsigned int) (mask))
+
+#define MASK_5_SHIFT_RIGHT(value, shift) \
+(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0x1f, shift)
+
+#define MASK_6_SHIFT_RIGHT(value, shift) \
+(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0x3f, shift)
+
+#define MASK_8_SHIFT_RIGHT(value, shift) \
+(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0xff, shift)
+
+#define HIGH_NYBBLE(value) \
+(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0xf, 4)
+
+#define LOW_NYBBLE(value) \
+(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0xf, 0)```
+
 [[Previous: Console|Console]] |
