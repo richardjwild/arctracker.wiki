@@ -60,6 +60,9 @@ But I had already defined macros that did a similar job in other modules. This h
 (__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0xf, 4)
 
 #define LOW_NYBBLE(value) \
-(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0xf, 0)```
+(__uint8_t) MASK_AND_SHIFT_RIGHT(value, 0xf, 0)
+```
+
+That was a very simple job, but worth doing.
 
 [[Previous: Console|Console]] |
