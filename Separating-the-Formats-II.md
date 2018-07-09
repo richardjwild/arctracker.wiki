@@ -55,6 +55,76 @@ While I was on an eliminate-magic-numbers tear, I noticed these:
 memcpy(&sample->default_gain, chunk_address + CHUNK_HEADER_LENGTH, 4);
 ```
 
-which led me to the fact that the `default_gain`, `sample_length`, `repeat_offset` and `repeat_length` fields in the `sample_t` structure were all declared as type `long`, and more weirdly still the `transpose` field was an `unsigned char`. So I [changed the types](https://github.com/richardjwild/arctracker/commit/33d6e12df184145ea7081a1383453f9116139bd8) of all these fields to ones that made the sizes of these fields explicit. While doing this I noted that three of the fields, `period`, `sustain_start` and `sustain_end` were unused. I figured that these probably came from the Desktop Tracker file format, because the Tracker format certainly does not have them. As I mentioned above, the Desktop Tracker file reading code was in a poor state - it was all one big monolithic function - so it was time to take a deep breath and start dealing with it.
+which led me to the fact that the `default_gain`, `sample_length`, `repeat_offset` and `repeat_length` fields in the `sample_t` structure were all declared as type `long`, and more weirdly still the `transpose` field was an `unsigned char`. So I [changed the types](https://github.com/richardjwild/arctracker/commit/33d6e12df184145ea7081a1383453f9116139bd8) of all these fields to ones that made the sizes of these fields explicit. While doing this I noted that three of the fields, `period`, `sustain_start` and `sustain_end` were unused. I figured that these probably came from the Desktop Tracker file format, because the Tracker format certainly does not have them. As I mentioned above, the Desktop Tracker file reading code was in a poor state - it was all one big monolithic function - so it was time to take a deep breath and start doing something about it.
+
+Since I was looking at the sample struct I went straight to the code that populated it:
+
+```
+for (i = 0; i < module.num_samples; i++)
+{
+    module.samples[i].transpose = 26 - *(unsigned char *) tmp_ptr++;
+    unsigned char sample_volume = *(unsigned char *) tmp_ptr;
+    module.samples[i].default_gain = (sample_volume * 2) + 1;
+    tmp_ptr += 3;
+    memcpy(&(module.samples[i].period), tmp_ptr, 4);
+    tmp_ptr += 4;
+    memcpy(&(module.samples[i].sustain_start), tmp_ptr, 4);
+    tmp_ptr += 4;
+    memcpy(&(module.samples[i].sustain_length), tmp_ptr, 4);
+    tmp_ptr += 4;
+    memcpy(&(module.samples[i].repeat_offset), tmp_ptr, 4);
+    tmp_ptr += 4;
+    memcpy(&(module.samples[i].repeat_length), tmp_ptr, 4);
+    tmp_ptr += 4;
+    memcpy(&(module.samples[i].sample_length), tmp_ptr, 4);
+    tmp_ptr += 4;
+    strncpy(module.samples[i].name, tmp_ptr, MAX_LEN_SAMPLENAME_DSKT);
+    tmp_ptr += MAX_LEN_SAMPLENAME_DSKT;
+    memcpy(&foo, tmp_ptr, 4);
+    module.samples[i].sample_data = file.addr + foo;
+   tmp_ptr += 4;
+}
+```
+
+Unlike Tracker with its "chunky" file format, Desktop Tracker has a simpler [fixed file format](http://www.tribbeck.com/software/sonor/dtt/manual/appx_f.html), meaning that with the exception of the song sequence, patterns, and samples, which are variable, everything else in the file is always at a fixed offset. This makes it amenable to using a C struct to model the layout, so [I constructed a structure](https://github.com/richardjwild/arctracker/commit/61d7c200c13a544d753dfe7da1d61be17d926bee?diff=unified) to model the sample info and used it to extract the data:
+
+
+```
+typedef struct
+{
+    __uint8_t note;
+    __uint8_t volume;
+    __uint16_t unused;
+    __uint32_t period;
+    __uint32_t sustain_start;
+    __uint32_t sustain_end;
+    __uint32_t repeat_offset;
+    __uint32_t repeat_length;
+    __uint32_t sample_length;
+    char name[MAX_LEN_SAMPLENAME_DSKT];
+    __uint32_t sample_data;
+} file_sample_t;
+```
+
+This enabled me to [delete the unused fields](https://github.com/richardjwild/arctracker/commit/09983babc313def4ddb26eb903411f6a9ec3a055) in the `sample_t` structure without worrying about the loss of information, because it was documented in the `file_sample_t` struct. Should I or someone else ever want to implement these features, whatever they are, they can do so. I then [extracted a function](https://github.com/richardjwild/arctracker/commit/4bc3360734651b1ebd80220ee311c836e841cb5c) to complete the cleanup of this bit of the code. I had to declare it as `static` so that it did not clash with the similarly-named function in the `tracker_module.c` file.
+
+Now that I had a strategy for handling the fixed-format file, I [created another struct](https://github.com/richardjwild/arctracker/commit/aec084369372e94846359e24e1329d45101dbfca) to model the remaining fixed-position data fields in the file:
+
+```
+typedef struct
+{
+    __uint32_t identifier;
+    char name[MAX_LEN_TUNENAME_DSKT];
+    char author[MAX_LEN_AUTHOR_DSKT];
+    __uint32_t flags;
+    __uint32_t num_channels;
+    __uint32_t tune_length;
+    __uint8_t initial_stereo[8];
+    __uint32_t initial_speed;
+    __uint32_t restart;
+    __uint32_t num_patterns;
+    __uint32_t num_samples;
+} dtt_file_format_t;
+```
 
 [[Previous: Bits and Bytes|Bits and Bytes]] |
