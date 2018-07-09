@@ -65,4 +65,4 @@ But I had already defined macros that did a similar job in other modules. This h
 
 That was a very simple job, but worth doing.
 
-[[Previous: Console|Console]] |
+[[Previous: Console|Console]] | [[Next: Separating the Formats II|Separating the Formats II]]
