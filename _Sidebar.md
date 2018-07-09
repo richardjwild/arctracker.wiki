@@ -21,3 +21,4 @@
 1. [[Separating the Formats]]
 1. [[Console]]
 1. [[Bits and Bytes]]
+1. [[Separating the Formats II]]
