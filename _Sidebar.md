@@ -18,7 +18,7 @@
 1. [[Arguments]]
 1. [[Reading the File]]
 1. [[Use the Standard Libraries!]]
-1. [[Separating the Formats]]
+1. [[Separating the Formats I]]
 1. [[Console]]
 1. [[Bits and Bytes]]
 1. [[Separating the Formats II]]
