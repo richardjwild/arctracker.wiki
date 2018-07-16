@@ -135,4 +135,4 @@ At last I was able to [get rid of that ghastly tmp_ptr](https://github.com/richa
 
 To do a final cleanup, I [created a macro to determine whether an event had multiple effects or one effect](https://github.com/richardjwild/arctracker/commit/d8c6cb080fefc8e3944071b1d3ce2b9f02ef019d) and also renamed the `file_sample_t` struct `dtt_sample_format_t` to be more consistent with the naming of the `dtt_file_format_t` structure. Lastly, [I did a quick autoformat](https://github.com/richardjwild/arctracker/commit/6c8a4d0803d3babe8cdc1439d4d6afd91c519799) of `desktop_tracker_module.c` and I called it done.
 
-[[Previous: Bits and Bytes|Bits and Bytes]] |
+[[Previous: Bits and Bytes|Bits and Bytes]] | [[Next: Sequencing|Sequencing]]
