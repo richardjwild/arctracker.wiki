@@ -12,6 +12,6 @@ void set_speed(int new_speed);
 void set_speed_fine(long new_sample_periods_per_tick);
 ```
 
-I also modified `play_mod.c` to make use of the new `clock_tick`, `new_event` and `set_speed` functions.
+I also modified `play_mod.c` to make use of the new `clock_tick`, `new_event` and `set_speed` functions. Then, I [added support for fine tempo](https://github.com/richardjwild/arctracker/commit/23bbb9fe6cba63b4f09ae419b853f7b01ac2858a) and renamed the `set_speed_fine` function to `set_ticks_per_second` once I had figured out that was what it really does. Essentially, the real tempo, which is events per second, is a function of (a) the ticks per event, and (b) the ticks per second. The old 'set speed' effect changes value (a), and the Desktop Tracker 'set fine tempo' effect changes value (b).
 
 [[Previous: Separating the Formats II|Separating the Formats II]] |
