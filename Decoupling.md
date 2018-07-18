@@ -20,6 +20,10 @@ typedef struct
 } module_t;
 ```
 
+Before I got cracking on that I [fixed a couple of IDE warningsq](https://github.com/richardjwild/arctracker/commit/974cd82708c1d867d6f5e46d6079738db35d8ab0) that were bugging me.
+
 That is defined in `arctracker.h` and so it is globally visible. Why is `default_channel_stereo` an array of `unsigned char`? Why are two fields defined as arrays of `__uint8_t`? Because of the file formats, but these types were inappropriate for the playroutine, so I decided to convert these when reading the files into formats that are appropriate for the playroutine.
+
+I began by [altering four fields](https://github.com/richardjwild/arctracker/commit/7e5bf5cf4644fee23a3c61ef1e39bb766541ec5c) defined as `__uint32_t` in the `sample_t` struct to define them as simple `int`s instead, and altered the code reading the file to convert these properly. I then changed the `code` field in the `effect_t` struct and the `note` and `sample` fields in `channel_event_t` which were all defined as `__uint8_t` to be `int`s instead, which only required [minimal code changes](https://github.com/richardjwild/arctracker/commit/b673011c604c4ac21341ae6146fb59af7d70e95c) to achieve. As an aside, I was doing this work sitting on a Eurostar train going through the channel tunnel. I was slightly amused to think that I was writing C under the sea.
 
 [[Previous: Sequencing|Sequencing]] |
