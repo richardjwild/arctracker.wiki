@@ -51,4 +51,52 @@ int read_word(__uint32_t *address)
 }
 ```
 
+With this done, the main structures were now free of details specific to the module formats, apart from things that could be reasonably assumed to be common to everything. Those things being the effect `data` and the encoded event data:
+
+```
+typedef struct
+{
+    char name[MAX_LEN_SAMPLENAME];
+    int default_gain;
+    int sample_length;
+    bool repeats;
+    int repeat_offset;
+    int repeat_length;
+    int transpose;
+    void *sample_data;
+} sample_t;
+
+typedef struct
+{
+    int code;
+    command_t command;
+    __uint8_t data;
+} effect_t;
+
+typedef struct
+{
+    int note;
+    int sample;
+    effect_t effects[4];
+} channel_event_t;
+
+typedef struct
+{
+    char *format;
+    char name[MAX_LEN_TUNENAME];
+    char author[MAX_LEN_AUTHOR];
+    int num_channels;
+    int *initial_panning;
+    int initial_speed;
+    int tune_length;
+    int num_patterns;
+    int num_samples;
+    sample_t *samples;
+    int *sequence;
+    void *patterns[NUM_PATTERNS];
+    int *pattern_lengths;
+    size_t (*decode_event)(const __uint32_t *raw, channel_event_t *decoded);
+} module_t;
+```
+
 [[Previous: Sequencing|Sequencing]] |
