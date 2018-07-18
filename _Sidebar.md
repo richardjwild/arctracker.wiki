@@ -23,3 +23,4 @@
 1. [[Bits and Bytes]]
 1. [[Separating the Formats II]]
 1. [[Sequencing]]
+1. [[Decoupling]]
