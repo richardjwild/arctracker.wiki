@@ -24,6 +24,31 @@ Before I got cracking on that I [fixed a couple of IDE warningsq](https://github
 
 That is defined in `arctracker.h` and so it is globally visible. Why is `default_channel_stereo` an array of `unsigned char`? Why are two fields defined as arrays of `__uint8_t`? Because of the file formats, but these types were inappropriate for the playroutine, so I decided to convert these when reading the files into formats that are appropriate for the playroutine.
 
-I began by [altering four fields](https://github.com/richardjwild/arctracker/commit/7e5bf5cf4644fee23a3c61ef1e39bb766541ec5c) defined as `__uint32_t` in the `sample_t` struct to define them as simple `int`s instead, and altered the code reading the file to convert these properly. I then changed the `code` field in the `effect_t` struct and the `note` and `sample` fields in `channel_event_t` which were all defined as `__uint8_t` to be `int`s instead, which only required [minimal code changes](https://github.com/richardjwild/arctracker/commit/b673011c604c4ac21341ae6146fb59af7d70e95c) to achieve. As an aside, I was doing this work sitting on a Eurostar train going through the channel tunnel. I was slightly amused to think that I was writing C under the sea.
+I began by [altering four fields](https://github.com/richardjwild/arctracker/commit/7e5bf5cf4644fee23a3c61ef1e39bb766541ec5c) defined as `__uint32_t` in the `sample_t` struct to define them as simple `int`s instead, and altered the code reading the file to convert these properly. This resulted in a bit of code duplication, which I resolved to fix later. But next I changed the `code` field in the `effect_t` struct and the `note` and `sample` fields in `channel_event_t` which were all defined as `__uint8_t` to be `int`s instead, which only required [minimal code changes](https://github.com/richardjwild/arctracker/commit/b673011c604c4ac21341ae6146fb59af7d70e95c) to achieve. (As an aside, while I was doing this work I was sitting on a Eurostar train going through the channel tunnel. I found it slightly amusing that I was writing C under the sea).
+
+Next, I [changed the default_channel_stereo](https://github.com/richardjwild/arctracker/commit/295c3651f13c946bdc3d88c563519fed84270ab9) field in `module_t` that was defined as an array of `unsigned char` to define it as an array of `int` instead, and while I was at it I renamed it to `initial_panning` which I found less cumbersome. This required a bit of coding to effect the conversion, and identical functions were added to `tracker_module.c` and `desktop_tracker_module.c` to handle it. The apparent duplication bothered me somewhat, but I reasoned that the duplication was because the file formats happened to be similar in this regard, and that this was a coincidence rather than genuine duplication, so I left it as it was.
+
+I then [changed the sequence field](https://github.com/richardjwild/arctracker/commit/f7e8688275f565d4c22eadd17e8d8d9ab7576761) in `module_t` to be similarly defined as an array of `int` and put the necessary code to convert the arrays in `tracker_module.c` and `desktop_tracker_module.c`. This meant both files now had multiple functions that were basically the same, and this was genuine duplication. I decided to fix that, but not yet. Instead, I [applied the same treatment](https://github.com/richardjwild/arctracker/commit/4871a5da724ea645a54e3a166fe4477512f0d1e0) to the `pattern_lengths` array, but this time rather than add yet another method in both modules, I deleted the existing `initial_panning` and `get_sequence` functions and replaced both with a generalised `convert_int_array` function:
+
+```
+static int *convert_int_array(__uint8_t *unsigned_bytes, int num_elements)
+{
+    int *int_array = allocate_array(num_elements, sizeof(int));
+    for (int i = 0; i < num_elements; i++)
+        int_array[i] = unsigned_bytes[i];
+    return int_array;
+}
+```
+
+Finally, [removed the duplication](https://github.com/richardjwild/arctracker/commit/c5ed7de6ca7ddf1e8281d8989cc46c5c1e506f78) I had referred to earlier in `tracker_module.c` by adding a generalised function `read_word` that took a memory address referenced by a `__uin32_t` pointer, and returned the contents of the memory as an `int`:
+
+```
+int read_word(__uint32_t *address)
+{
+    __uint32_t value;
+    memcpy(&value, address, sizeof(__uint32_t));
+    return value;
+}
+```
 
 [[Previous: Sequencing|Sequencing]] |
