@@ -99,4 +99,4 @@ typedef struct
 } module_t;
 ```
 
-[[Previous: Sequencing|Sequencing]] |
+[[Previous: Sequencing|Sequencing]] | [[Next: Effects|Effects]]
