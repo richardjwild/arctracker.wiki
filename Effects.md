@@ -54,4 +54,8 @@ void handle_effects_on_new_event(channel_event_t *event, voice_t *voice)
 
 Notice I had also replaced the switch statement with multi-branched if statements. The reason was because neither switch would be exhaustive (having cases for all the enum values) and the IDE would warn me about this, so I dispensed with it.
 
+There were a few magic numbers in the code, so [I extracted macro definitions](https://github.com/richardjwild/arctracker/commit/0abd7d8897cb191e9a9ae5780e90f3df8a241857) for the maximum and minimum gain values, and then I [simplified the volume slide commands](https://github.com/richardjwild/arctracker/commit/261f2c540c10dfb8c0d9e77ad8c4383b7eadb8ef) having had my attention drawn in that direction.
+
+In a similar fashion I [refactored the tone portamento code](https://github.com/richardjwild/arctracker/commit/d9db67d00c7fc5ba34ddd5b9ed676296909ad42f), and then I went and [gave some simplifying treatment](https://github.com/richardjwild/arctracker/commit/fc42f9f1fe7f94bca5bfb2f0be7071550aa8f6c6) to the arpeggio command. I also decided to [turn the out_of_range function into a macro](https://github.com/richardjwild/arctracker/commit/37344d3ad06868af0c5b3127874dc69b6132cef8).
+
 [[Previous: Decoupling|Decoupling]] | 
