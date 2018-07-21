@@ -24,3 +24,4 @@
 1. [[Separating the Formats II]]
 1. [[Sequencing]]
 1. [[Decoupling]]
+1. [[Effects]]
