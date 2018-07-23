@@ -58,4 +58,4 @@ There were a few magic numbers in the code, so [I extracted macro definitions](h
 
 In a similar fashion I [refactored the tone portamento code](https://github.com/richardjwild/arctracker/commit/d9db67d00c7fc5ba34ddd5b9ed676296909ad42f), and then I went and [gave some simplifying treatment](https://github.com/richardjwild/arctracker/commit/fc42f9f1fe7f94bca5bfb2f0be7071550aa8f6c6) to the arpeggio command. I also decided to [turn the out_of_range function into a macro](https://github.com/richardjwild/arctracker/commit/37344d3ad06868af0c5b3127874dc69b6132cef8).
 
-[[Previous: Decoupling|Decoupling]] | [[Next: Finished! But...Not Really|Finished! But...Not Really]]
+[[Previous: Decoupling|Decoupling]] | [[Next: Project Structure|Project Structure]]
