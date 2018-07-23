@@ -58,6 +58,6 @@ src
       +-- sequence.h
 ```
 
-I struggled mightily with the Makefile trying to write a general rule for compiling object files, that would compile `src/audio/gain.c` and write `objs/gain.o`. It always wanted to create `objs/audio/gain.o` instead.
+I struggled mightily with the Makefile trying to write a general rule for compiling object files, that would compile `src/audio/gain.c` and write `objs/gain.o`. It always wanted to create `objs/audio/gain.o` instead. While fiddling, I accidentally discovered that compiling and linking all the source files into the executable in one command was considerably faster than compiling all the object files and linking them separately. I pondered this for a while, and decided I could not think of any advantages to compiling and linking separately in a project this size, so I abandoned the struggle and just went with it. I re-added the header files as dependencies, which was now trivially easy because the single build step now depended on everything.
 
 [[Previous: Effects|Effects]] |
