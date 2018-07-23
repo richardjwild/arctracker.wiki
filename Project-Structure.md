@@ -2,7 +2,7 @@ I had now reached the point where there was no code left in the project that I f
 
 For now, I really wanted to change the project structure. All the project files were stored in a single directory, which was bad when Arctracker comprised just four C files, but was seriously untidy now that it comprised a half dozen or so. Also the Makefile had been allowed to get out of date, it did not include all of the header file dependencies. So the first thing I did was [refactor the Makefile](https://github.com/richardjwild/arctracker/commit/01337ced0fc82bb389bc32482885e58b402f4e84) which also involved improving my skills with `make`.
 
-Next I [moved all the source files](https://github.com/richardjwild/arctracker/commit/068b9a3fdaf7d0d2877afdd68336841f8a89a598) into a new `src` directory, which also involved removing quite a lot of my previous changes to the Makefile. This was an improvement, but I wanted to go further. The source files were now all kept separate, but I really wanted to split them up into subdirectories to organise them better. Unfortunately I also had to remove the header file dependencies, which was a serious issue that needed to be fixed, because now the build system would not rebuild the project if one of the header files changed.
+Next I [moved all the source files](https://github.com/richardjwild/arctracker/commit/068b9a3fdaf7d0d2877afdd68336841f8a89a598) into a new `src` directory, which also involved removing quite a lot of my previous changes to the Makefile. I also arranged for all the object files to be compiled into an `objs` directory, and the executable to be placed in `bin`. Now this all was an improvement, but I wanted to go further. The source files were now all kept separate, but I really wanted to split them up into subdirectories to organise them better. Unfortunately I also had to remove the header file dependencies, which was a serious issue that needed to be fixed, because now the build system would not rebuild the project if one of the header files changed.
 
 In [the next commit](https://github.com/richardjwild/arctracker/commit/6036f1a0f9f17707eea075b61e2bcd25bdf959c2) I separated the source code into subdirectories:
 
@@ -57,5 +57,7 @@ src
       |-- sequence.c
       +-- sequence.h
 ```
+
+I struggled mightily with the Makefile trying to write a general rule for compiling object files, that would compile `src/audio/gain.c` and write `objs/gain.o`. It always wanted to create `objs/audio/gain.o` instead.
 
 [[Previous: Effects|Effects]] |
