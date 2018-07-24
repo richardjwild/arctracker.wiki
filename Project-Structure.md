@@ -13,10 +13,12 @@ src
  |-- config.h
  |-- Makefile
  |-- audio
+ |    |-- audio_api.h
  |    |-- gain.c
  |    |-- gain.h
  |    |-- mix.c
  |    |-- mix.h
+ |    |-- mu_law.h
  |    |-- period.c
  |    |-- period.h
  |    |-- resample.c
