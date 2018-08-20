@@ -26,3 +26,4 @@
 1. [[Decoupling]]
 1. [[Effects]]
 1. [[Project Structure]]
+1. [[Floating Point Samples]]
