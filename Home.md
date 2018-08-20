@@ -33,3 +33,4 @@ Very recently Arctracker came back to my mind again, as it occurred to me that i
 1. ### [[Decoupling]]
 1. ### [[Effects]]
 1. ### [[Project Structure]]
+1. ### [[Floating Point Samples]]
