@@ -1,0 +1,10 @@
+I had now pretty much refactored everything I really wanted to clean up and the project structure was good enough that I'd be happy to take it home and meet my parents, so it was time to start tackling some improvements I wanted to make. The one highest on my backlog was that I wanted to convert the logarithmic samples to linear PCM as soon as the module was loaded, rather than converting them during playback. The reason was that this was a prerequisite for me to make two further changes that I wanted to make:
+
+1. Introduce linear interpolation in `resample.c`.
+1. Make the gain adjustment in `gain.c` work by linear multiplication.
+
+While the first change required converting the samples to linear PCM, the second change additionally required that the samples would be represented as floats, not integers. This is actually standard practice in professional audio software, to represent samples internally as 32-bit floats, and only convert to 16-bit PCM at the final output. This means that clipping is effectively impossible internally; it is only when the audio signal gets sent to the interface that this might occur.
+
+This felt like too big a change to make all in one commit, so first I [converted the logarithmic samples to linear on module load](https://github.com/richardjwild/arctracker/commit/a49eaba0c4a4a3acb6a45727d910f9fbeccf32eb) and I temporarily disabled the volume effects because I would need to think about how to make these work correctly. The difficulty was that Tracker and Desktop Tracker volume commands (and sample volumes) were logarithmic, not linear, so simply multiplying the samples by the volume would make things sound wrong (too loud). I also replaced the mu-law to linear conversion table with a new function in `mu_law.c` that calculated the conversion at runtime.
+
+[[Previous: Project Structure|Project Structure]]
