@@ -18,6 +18,6 @@ which he indicated by inserting his initials "M.K." in the file at the end of th
 
 By the mid-90s trackers had spread to the PC, where the greater capabilities of audio interfaces like the SoundBlaster 16 and the Gravis Ultrasound allowed PC trackers to be developed far beyond the original Amiga versions. Faster CPUs and 16-bit audio capability meant that hardware mixing was replaced with software mixing; the new wave of tracker programs were led by FastTracker, Scream Tracker and Impulse Tracker.
 
-To this day, [Renoise](https://www.renoise.com/) continues the tracker tradition, but packaged up as a totally polished and professional application. It includes modern features found in contemporary DAWs, such as VST support and a large number of built-in effects including EQ, filters, dynamics processing, reverb, delay and much more. (I neither work for Renoise nor have any interest in it - I do, however, use it).
+To this day, [Renoise](https://www.renoise.com/) continues the tracker tradition, but packaged up as a totally polished and professional application. It includes modern features found in contemporary DAWs, such as support for VST plug-in instruments and effects, plus a large selection of built-in effects including EQ, filters, dynamics processing, reverb, delay and much more. (I do not work for Renoise or get any benefit from them for that plug - I am simply an enthusiastic user).
 
 [[Previous: Home|Home]] | [[Next: Tracker and Desktop Tracker|Tracker and Desktop Tracker]]
