@@ -40,4 +40,8 @@ Next I turned my attention to the playback being slightly cut off at the end of 
 
 The missing audio at the beginning of playback was more difficult to understand. The audio data was undoubtedly being written, so why would it get chopped off? Since I had fixed the "broken pipe" problem with ALSA playback, it was now exhibiting a strange problem wherein playback was usually delayed by a short and random period of clicky noise, like it was playing back some uninitialised data in the audio buffer for a few cycles. I'd love to say that I got to the bottom of the issue, but I never did. Instead I ameliorated the issue by [writing sixteen buffers' worth of silence](https://github.com/richardjwild/arctracker/commit/2a654b7eaeafdd2d91704f1c62330a484faa6f55) before playback begins, which seemed to avoid any clicks or pops in ALSA and also ensured that playback began at the start of the tune.
 
+---
+
+N.B. at the time of writing I was developing in a VirtualBox VM running Ubuntu on my Macbook. Some time later, I got a new laptop on which I installed Ubuntu natively. At that point the problem vanished at the beginning of playback. It also never occurred on my Macbook running natively, when later still I added support for Portaudio. I concluded it was something weird about the virtual machine, not a bug in Arctracker. I removed the hack that output sixteen buffers of silence at the beginning of playback and forgot all about it.
+
 [[Previous: Gain and Stereo|Gain and Stereo]] | [[Next: Trigger Warning|Trigger Warning]]
